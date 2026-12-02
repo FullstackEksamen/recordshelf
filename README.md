@@ -1,2 +1,2 @@
 # recordshelf
-En musikplatform til musikere og producere, der bruges til at gemme, organisere og redigere ufærdig eller uudgivet musik. 
+En musikplatform til både lyttere, musikere og producere, hvor man kan lytte til musik, uploadet af andre brugere og 
