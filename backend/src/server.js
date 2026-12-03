@@ -11,11 +11,12 @@ app.use(cors());
 // Routes her når de er bygget
 // app.use("/api/tracks", tracksRouter);
 
-app.use(errorHandler);
+app.get("/api/health", async (req, res) => {
+  await pool.query("SELECT 1");
+  res.status(200).json({ status: "ok" });
+});
 
-// test database forbindelse og log tidspunkt i console
-const result = await pool.query("SELECT NOW()");
-console.log(result.rows[0]);
+app.use(errorHandler);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on port ${process.env.PORT}`);
