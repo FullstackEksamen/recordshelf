@@ -4,6 +4,11 @@ export default (err, req, res, next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message;
 
+  if (err.code === "23503") {
+    statusCode = 404;
+    message = "Referenced resource does not exsist";
+  }
+
   if (err.name === "ZodError") {
     statusCode = 400;
     message = err.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join(", ");

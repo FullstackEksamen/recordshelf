@@ -21,5 +21,59 @@ export const getReleases = async (limit, sort, offset, search, order) => {
     [limit, offset, search],
   );
   return result.rows;
-  // Backtics for at kunne skrive over flere linjer. JOIN for at hente data for genre, user og release
+};
+
+export const getReleaseById = async (id) => {
+  const result = await pool.query(
+    `
+        SELECT * FROM releases
+        WHERE id = $1
+        `,
+    [id],
+  );
+  return result.rows[0];
+};
+
+export const postRelease = async (data) => {
+  const result = await pool.query(
+    `
+        INSERT INTO releases VALUES (default, $1, $2, $3, $4, $5, default) RETURNING *
+        `,
+    [data.user_id, data.title, data.type, data.release_date ?? null, data.cover_url ?? null],
+  );
+  return result.rows[0];
+};
+
+export const patchRelease = async (data, id) => {
+  const result = await pool.query(
+    `
+        UPDATE releases SET title = coalesce($1, title), type = coalesce($2, type), release_date = coalesce($3, release_date), cover_url = coalesce($4, cover_url) WHERE id = $5 RETURNING *
+        `,
+    [data.title, data.type, data.release_date ?? null, data.cover_url ?? null, id],
+  );
+  return result.rows[0];
+};
+
+export const deleteRelease = async (id) => {
+  const result = await pool.query(
+    `
+        DELETE FROM releases WHERE id = $1
+        `,
+    [id],
+  );
+  return result.rowCount > 0;
+};
+
+export const getReleaseTracks = async (id) => {
+  const result = await pool.query(
+    `
+        SELECT r.id, t.id, t.release_id, t.genre_id, t.title, t.track_number, t.duration_sec, t.public, g.id, g.name 
+        FROM releases r
+        JOIN tracks t ON t.release_id = r.id
+        JOIN genres g ON g.id = t.genre_id
+        WHERE r.id = $1
+        `,
+    [id],
+  );
+  return result.rowCount > 0 ? result.rows : result.rowCount;
 };
