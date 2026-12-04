@@ -531,6 +531,5 @@ SELECT setval(pg_get_serial_sequence('releases', 'id'), (SELECT MAX(id) FROM rel
 SELECT setval(pg_get_serial_sequence('tracks', 'id'), (SELECT MAX(id) FROM tracks));
 SELECT setval(pg_get_serial_sequence('playlists', 'id'), (SELECT MAX(id) FROM playlists));
 SELECT setval(pg_get_serial_sequence('plays', 'id'), (SELECT MAX(id) FROM plays));
-SELECT setval(pg_get_serial_sequence('follows', 'id'), (SELECT MAX(id) FROM follows));
 
 COMMIT;
