@@ -1,21 +1,36 @@
 import pool from "../db.js";
 
-export const getTracks = async () => {
-  const result = await pool.query(`
-  SELECT t.id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, release_date, r.cover_url   
-FROM tracks t   
-JOIN genres g ON g.id = t.genre_id  
+export const getTracks = async (genre, search) => {
+  let sql = `
+SELECT t.id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
+FROM tracks t
+JOIN genres g ON g.id = t.genre_id
 JOIN releases r ON r.id = t.release_id
-JOIN users u ON u.id = r.user_id   
+JOIN users u ON u.id = r.user_id
 WHERE t.public = true
-ORDER BY r.release_date DESC NULLS LAST;
-`); // Backtics for at kunne skrive over flere linjer. JOIN for at hente data for genre, user og release
+`; // Backtics for at kunne skrive over flere linjer. JOIN for at hente data for genre, user og release
+
+  const values = [];
+
+  if (genre) {
+    values.push(genre);
+    sql += ` AND t.genre_id = $${values.length}`;
+  }
+
+  if (search) {
+    values.push(`%${search}%`);
+    sql += ` AND t.title ILIKE $${values.length}`;
+  }
+
+  sql += ` ORDER BY r.release_date DESC NULLS LAST`;
+
+  const result = await pool.query(sql, values);
   return result.rows;
 };
 
 export const getTrackById = async (id) => {
   const result = await pool.query(
-    `SELECT t.id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, release_date, r.cover_url   
+    `SELECT t.id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
         FROM tracks t   
         JOIN genres g ON g.id = t.genre_id  
         JOIN releases r ON r.id = t.release_id
