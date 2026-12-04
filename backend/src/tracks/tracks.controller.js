@@ -1,7 +1,7 @@
 import * as tracksService from "./tracks.service.js";
 
 export const getTracks = async (req, res) => {
-  const tracks = await tracksService.getTracks();
+  const tracks = await tracksService.getTracks(req.query.genre, req.query.search);
   res.status(200).json(tracks);
 };
 

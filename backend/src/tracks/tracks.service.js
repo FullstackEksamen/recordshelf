@@ -1,8 +1,8 @@
 import * as tracksRepository from "./tracks.repository.js";
 import HttpError from "../utils/HttpErrors.js";
 
-export const getTracks = async () => {
-  const tracks = await tracksRepository.getTracks();
+export const getTracks = async (genre, search) => {
+  const tracks = await tracksRepository.getTracks(genre, search);
   return tracks;
 };
 
