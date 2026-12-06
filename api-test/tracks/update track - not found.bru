@@ -1,0 +1,27 @@
+meta {
+  name: update track - not found
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/tracks/99999
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Ny titel"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ukendt id giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

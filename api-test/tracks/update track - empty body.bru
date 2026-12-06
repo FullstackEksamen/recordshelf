@@ -1,0 +1,25 @@
+meta {
+  name: update track - empty body
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/tracks/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("tom body giver 400", function () {
+    expect(res.status).to.equal(400);
+  });
+}

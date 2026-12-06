@@ -1,0 +1,29 @@
+meta {
+  name: update track - ok
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/tracks/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Ny titel"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("giver 200 og den opdaterede række", function () {
+    expect(res.status).to.equal(200);
+    expect(String(res.body.id)).to.equal("1"); // pg returnerer bigint som string
+    expect(res.body.title).to.equal("Ny titel");
+  });
+}

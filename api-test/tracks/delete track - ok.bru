@@ -1,0 +1,35 @@
+meta {
+  name: delete track - ok
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/tracks/{{deleteTrackId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  deleteTrackId: 1
+}
+
+script:pre-request {
+  // opret et track at slette, så testen ikke fjerner seed-data
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/tracks", {
+    title: "Slet mig",
+    genre_id: 4,
+    release_id: 1,
+    duration_sec: 100
+  });
+  bru.setVar("deleteTrackId", created.data.id);
+}
+
+tests {
+  test("giver 204 uden body", function () {
+    expect(res.status).to.equal(204);
+    expect(res.body).to.be.oneOf(["", undefined, null]);
+  });
+}
