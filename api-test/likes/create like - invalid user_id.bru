@@ -1,0 +1,27 @@
+meta {
+  name: create like - invalid user_id
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/1/likes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": "abc"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("user_id som tekst giver 400 fra zod", function () {
+    expect(res.status).to.equal(400);
+  });
+}
