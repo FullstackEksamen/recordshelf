@@ -1,0 +1,28 @@
+meta {
+  name: create like - duplicate
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/1/likes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 1
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // Postgres 23505 (unique_violation) på PRIMARY KEY (user_id, track_id) → 409
+  test("samme like igen giver 409", function () {
+    expect(res.status).to.equal(409);
+  });
+}

@@ -6,6 +6,7 @@ import pool from "./db.js";
 import genresRouter from "./genres/genres.routes.js";
 import tracksRouter from "./tracks/tracks.routes.js";
 import releasesRouter from "./releases/releases.routes.js";
+import likesRouter from "./likes/likes.routes.js";
 
 const app = express();
 app.use(express.json());
@@ -13,6 +14,7 @@ app.use(cors());
 
 // Routes her når de er bygget
 app.use("/api/genres", genresRouter);
+app.use("/api/tracks/:id/likes", likesRouter);
 app.use("/api/tracks", tracksRouter);
 app.use("/api/releases", releasesRouter);
 
