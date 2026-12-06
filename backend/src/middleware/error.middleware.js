@@ -6,7 +6,12 @@ export default (err, req, res, next) => {
 
   if (err.code === "23503") {
     statusCode = 404;
-    message = "Referenced resource does not exsist";
+    message = "Referenced resource does not exist";
+  }
+
+  if (err.code === "23505") {
+    statusCode = 409; // Conflict
+    message = "Resource already exists";
   }
 
   if (err.name === "ZodError") {

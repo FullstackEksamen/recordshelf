@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.get("/", tracksController.getTracks);
 router.get("/:id", tracksController.getTrackById);
-// router.post("/", tracksController.createTrack);
+router.post("/", tracksController.createTrack);
 // router.patch("/:id", tracksController.updateTrack);
 // router.delete("/:id", tracksController.deleteTrack);
 // router.post("/:id/credits", tracksController.addTrackCredit);

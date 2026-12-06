@@ -1,0 +1,16 @@
+meta {
+  name: get all tracks
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/tracks
+  body: none
+  auth: none
+}
+
+params:query {
+  ~genre: 1
+  ~search: summer
+}

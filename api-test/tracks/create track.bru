@@ -1,0 +1,26 @@
+meta {
+  name: create track
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/tracks
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Test",
+    "genre_id": 4,
+    "release_id": 1,
+    "duration_sec": 100,
+    "track_id": "4",
+    "public": true
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
