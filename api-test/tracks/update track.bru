@@ -1,0 +1,23 @@
+meta {
+  name: update track
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/tracks/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Ny titel 4",
+    "genre_id": 4,
+    "duration_sec": 100
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
