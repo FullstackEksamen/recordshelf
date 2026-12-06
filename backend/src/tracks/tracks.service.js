@@ -29,3 +29,11 @@ export const updateTrack = async (id, data) => {
   }
   return updatedTrack;
 };
+
+export const deleteTrack = async (id) => {
+  const deletedTrack = await tracksRepository.deleteTrack(id);
+  if (!deletedTrack) {
+    throw new HttpError("Track not found", 404);
+  }
+  return deletedTrack;
+};

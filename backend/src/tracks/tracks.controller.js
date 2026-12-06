@@ -30,3 +30,10 @@ export const updateTrack = async (req, res) => {
   const updatedTrack = await tracksService.updateTrack(id, data);
   res.status(200).json(updatedTrack);
 };
+
+export const deleteTrack = async (req, res) => {
+  const params = idParam.parse(req.params);
+  const id = params.id;
+  await tracksService.deleteTrack(id);
+  res.status(204).send();
+};
