@@ -15,6 +15,17 @@ export const getTrackById = async (id) => {
 };
 
 export const createTrack = async (track) => {
-    const createdTrack = await tracksRepository.createTrack(track);
-    return createdTrack;
+  const createdTrack = await tracksRepository.createTrack(track);
+  return createdTrack;
+};
+
+export const updateTrack = async (id, data) => {
+  if (Object.keys(data).length === 0) {
+    throw new HttpError("No data provided for update", 400);
+  }
+  const updatedTrack = await tracksRepository.updateTrack(id, data);
+  if (!updatedTrack) {
+    throw new HttpError("Track not found", 404);
+  }
+  return updatedTrack;
 };
