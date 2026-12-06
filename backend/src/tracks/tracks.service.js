@@ -13,3 +13,8 @@ export const getTrackById = async (id) => {
   }
   return track;
 };
+
+export const createTrack = async (track) => {
+    const createdTrack = await tracksRepository.createTrack(track);
+    return createdTrack;
+};

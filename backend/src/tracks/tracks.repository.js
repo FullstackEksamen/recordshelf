@@ -41,3 +41,14 @@ export const getTrackById = async (id) => {
   );
   return result.rows[0];
 };
+
+export const createTrack = async (track) => {
+    const { title, genre_id, release_id, duration_sec, track_number, public: isPublic } = track;
+    const result = await pool.query(
+      `INSERT INTO tracks (title, genre_id, release_id, duration_sec, track_number, public)
+        VALUES ($1, $2, $3, $4, $5, $6)
+        RETURNING *`,
+    [title, genre_id, release_id, duration_sec, track_number, isPublic]
+    );
+    return result.rows[0];
+};
