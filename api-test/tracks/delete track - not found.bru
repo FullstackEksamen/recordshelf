@@ -1,0 +1,21 @@
+meta {
+  name: delete track - not found
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/api/tracks/99999
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ukendt id giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
