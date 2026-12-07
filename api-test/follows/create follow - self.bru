@@ -1,0 +1,28 @@
+meta {
+  name: create follow - self
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/users/1/followers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 1
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("følg dig selv giver 400", function () {
+    expect(res.status).to.equal(400);
+    expect(res.body.message).to.equal("You cannot follow yourself");
+  });
+}
