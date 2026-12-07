@@ -1,0 +1,28 @@
+meta {
+  name: create follow - user not found
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/users/9999/followers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 1
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // Postgres 23503 (foreign_key_violation) på followed_id → 404
+  test("ukendt bruger giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

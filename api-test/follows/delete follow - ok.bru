@@ -1,0 +1,23 @@
+meta {
+  name: delete follow - ok
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/users/4/followers/1
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // unfollower den follow "create follow - ok" (seq 1) oprettede
+  test("giver 204 uden body", function () {
+    expect(res.status).to.equal(204);
+    expect(res.body).to.be.oneOf(["", undefined, null]);
+  });
+}
