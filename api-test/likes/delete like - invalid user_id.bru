@@ -1,0 +1,21 @@
+meta {
+  name: delete like - invalid user_id
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/tracks/1/likes/abc
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("userId som tekst giver 400 fra zod", function () {
+    expect(res.status).to.equal(400);
+  });
+}

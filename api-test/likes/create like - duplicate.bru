@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/api/tracks/1/likes
+  url: {{baseUrl}}/api/tracks/{{likeTrackId}}/likes
   body: json
   auth: none
 }
@@ -21,6 +21,7 @@ vars:pre-request {
 }
 
 tests {
+  // samme track som "create like - ok" (seq 1) satte i likeTrackId
   // Postgres 23505 (unique_violation) på PRIMARY KEY (user_id, track_id) → 409
   test("samme like igen giver 409", function () {
     expect(res.status).to.equal(409);

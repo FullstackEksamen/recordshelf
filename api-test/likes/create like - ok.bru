@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/api/tracks/1/likes
+  url: {{baseUrl}}/api/tracks/{{likeTrackId}}/likes
   body: json
   auth: none
 }
@@ -18,13 +18,26 @@ body:json {
 
 vars:pre-request {
   baseUrl: http://localhost:3000
+  likeTrackId: 1
+}
+
+script:pre-request {
+  // nyt offentligt track, så user 1 garanteret ikke har liket det endnu
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/tracks", {
+    title: "Like mig",
+    genre_id: 4,
+    release_id: 1,
+    duration_sec: 100
+  });
+  bru.setVar("likeTrackId", created.data.id);
 }
 
 tests {
   test("nyt like giver 201 og den nye række", function () {
     expect(res.status).to.equal(201);
     expect(res.body.user_id).to.equal("1");
-    expect(res.body.track_id).to.equal("1");
+    expect(res.body.track_id).to.equal(String(bru.getVar("likeTrackId")));
     expect(res.body).to.have.property("created_at");
   });
 }
