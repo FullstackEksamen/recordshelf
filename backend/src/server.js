@@ -8,6 +8,7 @@ import tracksRouter from "./tracks/tracks.routes.js";
 import releasesRouter from "./releases/releases.routes.js";
 import likesRouter from "./likes/likes.routes.js";
 import followsRouter from "./follows/follows.routes.js";
+import playsRouter from "./plays/plays.routes.js";
 
 const app = express();
 app.use(express.json());
@@ -18,6 +19,7 @@ app.use("/api/genres", genresRouter);
 app.use("/api/tracks/:id/likes", likesRouter);
 app.use("/api/tracks", tracksRouter);
 app.use("/api/releases", releasesRouter);
+app.use("/api", playsRouter);
 app.use("/api/users/:id", followsRouter);
 // app.use("/api/users", usersRouter);
 
