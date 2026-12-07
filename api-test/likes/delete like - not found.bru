@@ -1,0 +1,23 @@
+meta {
+  name: delete like - not found
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/tracks/{{deleteLikeTrackId}}/likes/1
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // samme like som "delete like - ok" (seq 6) lige har slettet
+  test("samme sletning igen giver 404 Like not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.message).to.equal("Like not found");
+  });
+}

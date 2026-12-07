@@ -1,5 +1,6 @@
 import * as likesService from "./likes.service.js";
 import likeDto from "./dto/like.dto.js";
+import likeParams from "./dto/likeparams.dto.js";
 import idParam from "../utils/idparam.dto.js";
 
 export const createLike = async (req, res) => {
@@ -8,4 +9,12 @@ export const createLike = async (req, res) => {
   const id = params.id;
   const createdLike = await likesService.createLike(id, like.user_id);
   res.status(201).json(createdLike);
+};
+
+export const deleteLike = async (req, res) => {
+  const params = likeParams.parse(req.params);
+  const id = params.id;
+  const userId = params.userId;
+  await likesService.deleteLike(id, userId);
+  res.status(204).send();
 };
