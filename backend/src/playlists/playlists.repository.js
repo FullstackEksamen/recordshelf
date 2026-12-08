@@ -31,7 +31,7 @@ export const getPlaylistTracks = async (playlistId) => {
         SELECT t.id, t.title, t.duration_sec, pt.position, pt.added_at
         FROM playlist_tracks pt
         JOIN tracks t ON t.id = pt.track_id
-        WHERE pt.playlist_id = $1 AND public = true
+        WHERE pt.playlist_id = $1 AND t.public = true
         ORDER BY pt.position ASC
     `,
     [playlistId],
