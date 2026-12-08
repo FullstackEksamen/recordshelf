@@ -1,0 +1,28 @@
+meta {
+  name: create play - track not found
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/9999/plays
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 3,
+    "ms_played": 45000
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ukendt track giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

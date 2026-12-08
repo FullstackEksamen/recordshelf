@@ -1,0 +1,27 @@
+meta {
+  name: create play - missing user_id
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/1/plays
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "ms_played": 45000
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("manglende user_id giver 400 fra zod", function () {
+    expect(res.status).to.equal(400);
+  });
+}

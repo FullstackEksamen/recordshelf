@@ -1,0 +1,29 @@
+meta {
+  name: create play - private track
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/60/plays
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 3,
+    "ms_played": 45000
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // track 60 ("Heavy Diamonds (demo)") er public = false i seed → skal behandles som ikke-fundet
+  test("privat track giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
