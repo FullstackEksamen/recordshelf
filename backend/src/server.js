@@ -9,6 +9,7 @@ import releasesRouter from "./releases/releases.routes.js";
 import likesRouter from "./likes/likes.routes.js";
 import followsRouter from "./follows/follows.routes.js";
 import playsRouter from "./plays/plays.routes.js";
+import usersRouter from "./users/users.routes.js";
 
 const app = express();
 app.use(express.json());
@@ -21,7 +22,7 @@ app.use("/api/tracks", tracksRouter);
 app.use("/api/releases", releasesRouter);
 app.use("/api", playsRouter);
 app.use("/api/users/:id", followsRouter);
-// app.use("/api/users", usersRouter);
+app.use("/api/users", usersRouter);
 
 app.get("/api/health", async (req, res) => {
   await pool.query("SELECT 1");
