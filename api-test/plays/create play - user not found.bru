@@ -1,0 +1,29 @@
+meta {
+  name: create play - user not found
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/1/plays
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 9999,
+    "ms_played": 45000
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // Postgres 23503 (foreign_key_violation) på user_id → 404
+  test("ukendt bruger giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

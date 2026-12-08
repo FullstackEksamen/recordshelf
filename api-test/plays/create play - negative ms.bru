@@ -1,0 +1,28 @@
+meta {
+  name: create play - negative ms
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/1/plays
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 3,
+    "ms_played": -500
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("negativ ms_played giver 400 fra zod", function () {
+    expect(res.status).to.equal(400);
+  });
+}
