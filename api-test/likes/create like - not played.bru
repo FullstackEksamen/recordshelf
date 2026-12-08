@@ -1,0 +1,42 @@
+meta {
+  name: create like - not played
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/tracks/{{notPlayedTrackId}}/likes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": 1
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  notPlayedTrackId: 1
+}
+
+script:pre-request {
+  // nyt offentligt track, så user 1 garanteret ikke har afspillet det
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/tracks", {
+    title: "Ikke afspillet",
+    genre_id: 4,
+    release_id: 1,
+    duration_sec: 100
+  });
+  bru.setVar("notPlayedTrackId", created.data.id);
+}
+
+tests {
+  // hasUserPlayedTrack → false → 403
+  test("like uden play giver 403", function () {
+    expect(res.status).to.equal(403);
+    expect(res.body.message).to.equal("You cannot like a track, before you have played it");
+  });
+}
