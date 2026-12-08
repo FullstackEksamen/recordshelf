@@ -1,0 +1,29 @@
+meta {
+  name: get playlist tracks - ok
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/playlists/1/tracks
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // playlist 1 har 5 offentlige tracks i seed
+  test("giver 200 og en liste af tracks", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an("array").with.lengthOf(5);
+    expect(res.body[0]).to.include.keys("id", "title", "duration_sec", "position", "added_at");
+  });
+
+  test("tracks er sorteret efter position", function () {
+    const positions = res.body.map((t) => t.position);
+    expect(positions).to.deep.equal([...positions].sort((a, b) => a - b));
+  });
+}

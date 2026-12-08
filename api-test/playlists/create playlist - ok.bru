@@ -1,0 +1,36 @@
+meta {
+  name: create playlist - ok
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/playlists
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Bruno playlist",
+    "user_id": 1
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ny playlist giver 201 og den nye række", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.name).to.equal("Bruno playlist");
+    expect(res.body.user_id).to.equal("1"); // pg returnerer bigint som string
+    expect(res.body).to.have.property("created_at");
+  });
+
+  // public er udeladt i body → zod default(true)
+  test("public er true som default", function () {
+    expect(res.body.public).to.equal(true);
+  });
+}

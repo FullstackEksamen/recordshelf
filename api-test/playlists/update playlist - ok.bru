@@ -1,0 +1,39 @@
+meta {
+  name: update playlist - ok
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/playlists/{{updatePlaylistId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Nyt navn",
+    "public": false
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  updatePlaylistId: 1
+}
+
+script:pre-request {
+  // opret en playlist at opdatere, så testen ikke ændrer seed-data
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/playlists", { name: "Opdater mig", user_id: 1 });
+  bru.setVar("updatePlaylistId", created.data.id);
+}
+
+tests {
+  test("giver 200 og den opdaterede række", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.id).to.equal(String(bru.getVar("updatePlaylistId")));
+    expect(res.body.name).to.equal("Nyt navn");
+    expect(res.body.public).to.equal(false);
+  });
+}

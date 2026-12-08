@@ -1,0 +1,30 @@
+meta {
+  name: delete playlist - ok
+  type: http
+  seq: 22
+}
+
+delete {
+  url: {{baseUrl}}/api/playlists/{{deletePlaylistId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  deletePlaylistId: 1
+}
+
+script:pre-request {
+  // opret en playlist at slette, så testen ikke fjerner seed-data
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/playlists", { name: "Slet mig", user_id: 1 });
+  bru.setVar("deletePlaylistId", created.data.id);
+}
+
+tests {
+  test("giver 204 uden body", function () {
+    expect(res.status).to.equal(204);
+    expect(res.body).to.be.oneOf(["", undefined, null]);
+  });
+}

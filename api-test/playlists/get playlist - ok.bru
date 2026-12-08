@@ -1,0 +1,25 @@
+meta {
+  name: get playlist - ok
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/playlists/1
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("giver 200 og playlist 1 med ejerens display_name", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.id).to.equal("1");
+    expect(res.body.name).to.equal("bangers");
+    expect(res.body.user_id).to.equal("1");
+    expect(res.body).to.have.property("display_name");
+  });
+}

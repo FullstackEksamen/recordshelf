@@ -1,0 +1,22 @@
+meta {
+  name: get playlist - private
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/playlists/8
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // playlist 8 er public = false i seed → skal behandles som ikke-fundet
+  test("privat playlist giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
