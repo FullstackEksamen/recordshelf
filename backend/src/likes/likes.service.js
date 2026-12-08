@@ -1,9 +1,14 @@
 import * as likesRepository from "./likes.repository.js";
+import * as playsRepository from "../plays/plays.repository.js";
 import * as tracksService from "../tracks/tracks.service.js";
 import HttpError from "../utils/HttpErrors.js";
 
 export const createLike = async (trackId, userId) => {
   await tracksService.getTrackById(trackId);
+  const hasPlayed = await playsRepository.hasUserPlayedTrack(userId, trackId);
+  if (!hasPlayed) {
+    throw new HttpError("You cannot like a track, before you have played it", 403);
+  }
   const createdLike = await likesRepository.createLike(trackId, userId);
   return createdLike;
 };
