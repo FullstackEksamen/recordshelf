@@ -5,7 +5,6 @@ import patchReleaseDto from "./dto/updatereleases.dto.js";
 
 export const getReleases = async (req, res) => {
   const query = getQueryParams.parse(req.query);
-  console.log(query);
   const releases = await releasesService.getReleases(query);
   res.status(200).json(releases);
 };
