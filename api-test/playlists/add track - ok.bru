@@ -1,0 +1,43 @@
+meta {
+  name: add track - ok
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/playlists/{{addTrackPlaylistId}}/tracks
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "track_id": 1
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  addTrackPlaylistId: 1
+}
+
+script:pre-request {
+  // ny tom playlist, så track 1 garanteret ikke er på den endnu
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/playlists", { name: "Tilføj til mig", user_id: 1 });
+  bru.setVar("addTrackPlaylistId", created.data.id);
+}
+
+tests {
+  test("nyt track giver 201 og den nye række", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.playlist_id).to.equal(String(bru.getVar("addTrackPlaylistId")));
+    expect(res.body.track_id).to.equal("1");
+    expect(res.body).to.have.property("added_at");
+  });
+
+  // tom playlist → COALESCE(MAX(position), 0) + 1
+  test("første track får position 1", function () {
+    expect(res.body.position).to.equal(1);
+  });
+}

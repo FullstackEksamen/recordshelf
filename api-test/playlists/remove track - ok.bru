@@ -1,0 +1,31 @@
+meta {
+  name: remove track - ok
+  type: http
+  seq: 19
+}
+
+delete {
+  url: {{baseUrl}}/api/playlists/{{removeTrackPlaylistId}}/tracks/1
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  removeTrackPlaylistId: 1
+}
+
+script:pre-request {
+  // opret en playlist med track 1 på, så der er noget at fjerne
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/playlists", { name: "Fjern fra mig", user_id: 1 });
+  await axios.post(`http://localhost:3000/api/playlists/${created.data.id}/tracks`, { track_id: 1 });
+  bru.setVar("removeTrackPlaylistId", created.data.id);
+}
+
+tests {
+  test("giver 204 uden body", function () {
+    expect(res.status).to.equal(204);
+    expect(res.body).to.be.oneOf(["", undefined, null]);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: remove track - invalid trackId
+  type: http
+  seq: 21
+}
+
+delete {
+  url: {{baseUrl}}/api/playlists/1/tracks/abc
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("trackId som tekst giver 400 fra zod", function () {
+    expect(res.status).to.equal(400);
+  });
+}

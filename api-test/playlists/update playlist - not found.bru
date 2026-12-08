@@ -1,0 +1,28 @@
+meta {
+  name: update playlist - not found
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/api/playlists/99999
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Findes ikke"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ukendt playlist giver 404 Playlist not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.message).to.equal("Playlist not found");
+  });
+}

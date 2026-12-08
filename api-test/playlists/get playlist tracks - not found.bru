@@ -1,15 +1,22 @@
 meta {
-  name: get playlist tracks - 404
+  name: get playlist tracks - not found
   type: http
-  seq: 3
+  seq: 12
 }
 
 get {
-  url: {{baseUrl}}/api/playlists/999/tracks
+  url: {{baseUrl}}/api/playlists/99999/tracks
   body: none
   auth: none
 }
 
 vars:pre-request {
   baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ukendt playlist giver 404 Playlist not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.message).to.equal("Playlist not found");
+  });
 }

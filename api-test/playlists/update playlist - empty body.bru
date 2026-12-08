@@ -1,0 +1,27 @@
+meta {
+  name: update playlist - empty body
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/playlists/{{updatePlaylistId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // samme playlist som "update playlist - ok" (seq 8) oprettede
+  test("tom body giver 400 No data provided for update", function () {
+    expect(res.status).to.equal(400);
+    expect(res.body.message).to.equal("No data provided for update");
+  });
+}

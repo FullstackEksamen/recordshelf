@@ -1,0 +1,28 @@
+meta {
+  name: add track - private track
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/api/playlists/1/tracks
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "track_id": 60
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  // track 60 er public = false i seed → skal behandles som ikke-fundet
+  test("privat track giver 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}
