@@ -21,7 +21,8 @@ vars:pre-request {
 }
 
 tests {
-  // samme track som "create like - ok" (seq 1) satte i likeTrackId
+  // samme track som "create like - ok" (seq 1) satte i likeTrackId,
+  // og user 1 har allerede et play på det, så hasUserPlayedTrack-tjekket passerer
   // Postgres 23505 (unique_violation) på PRIMARY KEY (user_id, track_id) → 409
   test("samme like igen giver 409", function () {
     expect(res.status).to.equal(409);

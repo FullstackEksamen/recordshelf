@@ -16,7 +16,7 @@ vars:pre-request {
 }
 
 script:pre-request {
-  // opret et track med et like fra user 1, så der er noget at slette
+  // opret et track med et play + like fra user 1, så der er noget at slette
   const axios = require("axios");
   const created = await axios.post("http://localhost:3000/api/tracks", {
     title: "Unlike mig",
@@ -24,6 +24,8 @@ script:pre-request {
     release_id: 1,
     duration_sec: 100
   });
+  // hasUserPlayedTrack: user 1 skal have afspillet tracket før det kan likes
+  await axios.post(`http://localhost:3000/api/tracks/${created.data.id}/plays`, { user_id: 1, ms_played: 30000 });
   await axios.post(`http://localhost:3000/api/tracks/${created.data.id}/likes`, { user_id: 1 });
   bru.setVar("deleteLikeTrackId", created.data.id);
 }

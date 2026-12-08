@@ -17,3 +17,12 @@ export const getPlaysByUserId = async (userId) => {
   );
   return result.rows;
 };
+
+export const hasUserPlayedTrack = async (userId, trackId) => {
+  const result = await pool.query(
+    `
+    SELECT EXISTS (SELECT 1 FROM plays WHERE user_id = $1 and track_id = $2) AS has_played
+    `, [userId, trackId]
+  )
+  return result.rows[0].has_played;
+}
