@@ -1,0 +1,25 @@
+meta {
+  name: get all genres - track_count
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/genres
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("track_count er et tal", function () {
+    expect(res.body[0].track_count).to.be.a("number");
+  });
+
+  test("genres er sorteret efter track_count, størst først", function () {
+    expect(res.body[0].track_count).to.be.at.least(res.body[1].track_count);
+  });
+}
