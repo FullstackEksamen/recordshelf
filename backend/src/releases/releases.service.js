@@ -19,6 +19,9 @@ export const postRelease = async (data) => {
 };
 
 export const patchRelease = async (data, id) => {
+  if (Object.keys(data).length === 0) {
+    throw new HttpError("No data provided for update", 400);
+  }
   const release = await releasesRepository.patchRelease(data, id);
   if (!release) throw new HttpError("Release not found", 404);
   return release;
