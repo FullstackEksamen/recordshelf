@@ -51,7 +51,7 @@ export const updatePlaylist = async (id, data) => {
   values.push(id);
   const sql = `
         UPDATE playlists
-        SET ${fields.join(", ")}
+        SET ${fields.join(", ")}, updated_at = NOW()
         WHERE id = $${values.length}
         RETURNING *
     `;

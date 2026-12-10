@@ -47,7 +47,10 @@ export const postRelease = async (data) => {
 export const patchRelease = async (data, id) => {
   const result = await pool.query(
     `
-        UPDATE releases SET title = coalesce($1, title), type = coalesce($2, type), release_date = coalesce($3, release_date), cover_url = coalesce($4, cover_url) WHERE id = $5 RETURNING *
+        UPDATE releases 
+        SET title = coalesce($1, title), type = coalesce($2, type), release_date = coalesce($3, release_date), cover_url = coalesce($4, cover_url), updated_at = NOW()
+        WHERE id = $5 
+        RETURNING *
         `,
     [data.title, data.type, data.release_date ?? null, data.cover_url ?? null, id],
   );

@@ -65,7 +65,7 @@ export const updateTrack = async (id, data) => {
   values.push(id);
   const sql = `
     UPDATE tracks
-    SET ${fields.join(", ")}
+    SET ${fields.join(", ")}, updated_at = NOW()
     WHERE id = $${values.length}
     RETURNING *
   `;

@@ -532,4 +532,9 @@ SELECT setval(pg_get_serial_sequence('tracks', 'id'), (SELECT MAX(id) FROM track
 SELECT setval(pg_get_serial_sequence('playlists', 'id'), (SELECT MAX(id) FROM playlists));
 SELECT setval(pg_get_serial_sequence('plays', 'id'), (SELECT MAX(id) FROM plays));
 
+UPDATE users SET updated_at = created_at;
+UPDATE releases SET updated_at = created_at;
+UPDATE tracks SET updated_at = created_at;
+UPDATE playlists SET updated_at = created_at;
+
 COMMIT;

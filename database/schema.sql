@@ -10,7 +10,8 @@ CREATE TABLE users (
     city VARCHAR(60),
     bio TEXT,
     birth_date DATE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE releases (
@@ -20,7 +21,8 @@ CREATE TABLE releases (
     type VARCHAR(10) NOT NULL CHECK (type IN ('single', 'ep', 'album')), --Kan ændres til sit eget table måske
     release_date DATE,
     cover_url TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE genres (
@@ -37,6 +39,7 @@ CREATE TABLE tracks (
     duration_sec INTEGER NOT NULL CHECK (duration_sec > 0),
     public BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (release_id, track_number)
 );
 
@@ -53,7 +56,8 @@ CREATE TABLE playlists (
     user_id BIGINT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     name VARCHAR(100) NOT NULL,
     public BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- JUNCTION TABLES

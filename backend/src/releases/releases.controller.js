@@ -2,6 +2,7 @@ import * as releasesService from "./releases.service.js";
 import getQueryParams from "./dto/getreleases.dto.js";
 import postReleaseDTO from "./dto/createreleases.dto.js";
 import patchReleaseDto from "./dto/updatereleases.dto.js";
+import idParam from "../utils/idparam.dto.js";
 
 export const getReleases = async (req, res) => {
   const query = getQueryParams.parse(req.query);
@@ -10,7 +11,8 @@ export const getReleases = async (req, res) => {
 };
 
 export const getReleaseById = async (req, res) => {
-  const id = req.params.id;
+  const params = idParam.parse(req.params);
+  const id = params.id;
   const release = await releasesService.getReleaseById(id);
   res.status(200).json(release);
 };
@@ -22,20 +24,23 @@ export const postRelease = async (req, res) => {
 };
 
 export const patchRelease = async (req, res) => {
+  const params = idParam.parse(req.params);
   const data = patchReleaseDto.parse(req.body);
-  const id = req.params.id;
+  const id = params.id;
   const release = await releasesService.patchRelease(data, id);
   res.status(200).json(release);
 };
 
 export const deleteRelease = async (req, res) => {
-  const id = req.params.id;
-  const release = await releasesService.deleteRelease(id);
-  res.status(200).json(release);
+  const params = idParam.parse(req.params);
+  const id = params.id;
+  await releasesService.deleteRelease(id);
+  res.status(204).send();
 };
 
 export const getReleaseTracks = async (req, res) => {
-  const id = req.params.id;
+  const params = idParam.parse(req.params);
+  const id = params.id;
   const release = await releasesService.getReleaseTracks(id);
   res.status(200).json(release);
 };
