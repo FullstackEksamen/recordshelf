@@ -1,10 +1,41 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import AppLayout from "./layouts/AppLayout.jsx";
+import Feed from "./pages/Feed.jsx";
+import Udforsk from "./pages/Udforsk.jsx";
+import Likes from "./pages/Likes.jsx";
+import Historik from "./pages/Historik.jsx";
+import Playlister from "./pages/Playlister.jsx";
+import Playlist from "./pages/Playliste.jsx";
+import Opret from "./pages/Opret.jsx";
+import Profil from "./pages/Profil.jsx";
+import Release from "./pages/Release.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
-createRoot(document.getElementById('root')).render(
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <Udforsk /> },
+      { path: "feed", element: <Feed /> },
+      { path: "likes", element: <Likes /> },
+      { path: "historik", element: <Historik /> },
+      { path: "playlister", element: <Playlister /> },
+      { path: "playlister/:id", element: <Playlist /> },
+      { path: "opret", element: <Opret /> },
+      { path: "profil/:id", element: <Profil /> },
+      { path: "release/:id", element: <Release /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+]);
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </StrictMode>,
-)
+);
