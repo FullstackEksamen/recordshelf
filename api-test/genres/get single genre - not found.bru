@@ -1,0 +1,22 @@
+meta {
+  name: get single genre - not found
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/genres/9999
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("ukendt genre giver 404 Genre not found", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.message).to.equal("Genre not found");
+  });
+}

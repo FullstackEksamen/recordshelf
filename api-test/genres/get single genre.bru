@@ -1,0 +1,23 @@
+meta {
+  name: get single genre
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/genres/1
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("giver 200 og genre 1 med id og name", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.id).to.equal(1);
+    expect(res.body.name).to.equal("Pop");
+  });
+}
