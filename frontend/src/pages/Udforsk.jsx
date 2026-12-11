@@ -2,11 +2,22 @@ import { useEffect, useState } from "react";
 import { getGenres } from "../api/genres.js";
 import { getTracks } from "../api/tracks.js";
 
+import Pill from "../components/Pill.jsx";
+import NummerRaekke from "../components/NummerRaekke.jsx";
+
 export default function Udforsk() {
   const [genres, setGenres] = useState([]);
   const [selectedGenre, setSelectedGenre] = useState(null);
   const [tracks, setTracks] = useState([]);
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  function vaelgGenre(id) {
+    if (id === selectedGenre) return;
+    setSelectedGenre(id);
+    setLoading(true);
+    setError(null);
+  }
 
   useEffect(() => {
     getGenres()
@@ -17,35 +28,30 @@ export default function Udforsk() {
   useEffect(() => {
     getTracks(selectedGenre)
       .then((data) => setTracks(data))
-      .catch((err) => setError(err));
+      .catch((err) => setError(err))
+      .finally(() => setLoading(false));
   }, [selectedGenre]);
 
   return (
-    <div>
+    <div className="p-4">
       <h1>Udforsk</h1>
       {error && <p>{error.message}</p>}
-      <ul>
+      <ul className="flex gap-1 rounded-full bg-white/5 p-1">
         <li>
-          <button className="cursor-pointer px-2" onClick={() => setSelectedGenre(null)}>
-            Alle
-          </button>
+          <Pill label="Alle" active={selectedGenre === null} onClick={() => vaelgGenre(null)} />
         </li>
-        {genres.map((genre) => (
+        {genres.slice(0, 5).map((genre) => (
           <li key={genre.id}>
-            <button className="cursor-pointer px-2" onClick={() => setSelectedGenre(genre.id)}>
-              {genre.name}
-            </button>
+            <Pill label={genre.name} active={selectedGenre === genre.id} onClick={() => vaelgGenre(genre.id)} />
           </li>
         ))}
       </ul>
       <h2>Numre</h2>
-      {tracks.length === 0 && <p>Ingen numre i denne genre</p>}
+      {loading && <p>Henter numre…</p>}
+      {!loading && tracks.length === 0 && <p>Ingen numre i denne genre</p>}
       <ul>
-        {tracks.map((track) => (
-          <li className="cursor-pointer p-3" key={track.id}>
-            <div className="font-bold">{track.title}</div>
-            <div>{track.artist}</div>
-          </li>
+        {tracks.map((track, index) => (
+          <NummerRaekke track={track} index={index} key={track.id} />
         ))}
       </ul>
     </div>

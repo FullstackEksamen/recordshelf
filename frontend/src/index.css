@@ -1,1 +1,21 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap");
+}
+
+@theme {
+  --color-baggrund: #191919;
+  --color-graa: #7e7e7e;
+  --color-accent: #de5a2c;
+  --font-sans: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--color-baggrund);
+  color: var(--color-graa);
+  font-family: var(--font-sans);
+}
