@@ -36,7 +36,7 @@ export default function Udforsk() {
     <div className="p-4">
       <h1>Udforsk</h1>
       {error && <p>{error.message}</p>}
-      <ul className="flex gap-1 rounded-full bg-white/5 p-1">
+      <ul className="flex gap-1 rounded-full bg-white/5 p-1 w-fit">
         <li>
           <Pill label="Alle" active={selectedGenre === null} onClick={() => vaelgGenre(null)} />
         </li>
