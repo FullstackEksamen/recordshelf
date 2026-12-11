@@ -9,7 +9,7 @@ import Udforsk from "./pages/Udforsk.jsx";
 import Likes from "./pages/Likes.jsx";
 import Historik from "./pages/Historik.jsx";
 import Playlister from "./pages/Playlister.jsx";
-import Playlist from "./pages/Playliste.jsx";
+import Playliste from "./pages/Playliste.jsx";
 import Opret from "./pages/Opret.jsx";
 import Profil from "./pages/Profil.jsx";
 import Release from "./pages/Release.jsx";
@@ -25,7 +25,7 @@ const router = createBrowserRouter([
       { path: "likes", element: <Likes /> },
       { path: "historik", element: <Historik /> },
       { path: "playlister", element: <Playlister /> },
-      { path: "playlister/:id", element: <Playlist /> },
+      { path: "playlister/:id", element: <Playliste /> },
       { path: "opret", element: <Opret /> },
       { path: "profil/:id", element: <Profil /> },
       { path: "release/:id", element: <Release /> },
@@ -39,3 +39,4 @@ createRoot(document.getElementById("root")).render(
     <RouterProvider router={router} />
   </StrictMode>,
 );
+
