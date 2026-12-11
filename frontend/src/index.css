@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+  --color-baggrund: #191919;
+  --color-graa: #7e7e7e;
+  --color-accent: #de5a2c;
+  --font-sans: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--color-baggrund);
+  color: white;
+  font-family: var(--font-sans);
+}
