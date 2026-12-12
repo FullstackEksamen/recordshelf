@@ -4,7 +4,7 @@ export const getUsers = async (limit, offset, search) => {
   console.log(search);
   const result = await pool.query(
     `
-    SELECT u.id, u.display_name, u.city, u.bio, (SELECT COUNT(f.follower_id) FROM follows f WHERE f.follower_id = u.id) AS following, (SELECT COUNT(f.followed_id) FROM follows f WHERE f.followed_id = u.id) AS followers FROM users u
+    SELECT u.id, u.username, u.display_name, u.city, u.bio, (SELECT COUNT(f.follower_id) FROM follows f WHERE f.follower_id = u.id) AS following, (SELECT COUNT(f.followed_id) FROM follows f WHERE f.followed_id = u.id) AS followers FROM users u
     WHERE ($3::text IS NULL OR u.display_name ILIKE $3)
     GROUP BY u.id
     ORDER BY u.id
@@ -18,7 +18,7 @@ export const getUsers = async (limit, offset, search) => {
 export const getUserById = async (id) => {
   const result = await pool.query(
     `
-    SELECT u.id, u.display_name, u.city, u.bio, (SELECT COUNT(f.follower_id) FROM follows f WHERE f.follower_id = u.id) AS following, (SELECT COUNT(f.followed_id) FROM follows f WHERE f.followed_id = u.id) AS followers FROM users u
+    SELECT u.id, u.username, u.display_name, u.city, u.bio, (SELECT COUNT(f.follower_id) FROM follows f WHERE f.follower_id = u.id) AS following, (SELECT COUNT(f.followed_id) FROM follows f WHERE f.followed_id = u.id) AS followers FROM users u
 	  WHERE u.id = $1 GROUP BY u.id;
         `,
     [id],
