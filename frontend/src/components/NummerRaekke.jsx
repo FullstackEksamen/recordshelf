@@ -13,7 +13,7 @@ export default function NummerRaekke({ track, index }) {
         <div className="font-bold">{track.title}</div>
         <div>{track.artist}</div>
       </div>
-      <span>{track.genre}</span>
+      <span className="hidden md:block">{track.genre}</span>
       <span>{formatTid(track.duration_sec)}</span>
     </li>
   );

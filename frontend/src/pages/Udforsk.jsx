@@ -34,19 +34,19 @@ export default function Udforsk() {
 
   return (
     <div className="p-4">
-      <h1>Udforsk</h1>
+      <h1 className="text-overskrift">Udforsk</h1>
       {error && <p>{error.message}</p>}
-      <ul className="flex gap-1 rounded-full bg-white/5 p-1 w-fit">
-        <li>
+      <ul className="flex gap-1 rounded-full bg-white/5 p-1 w-fit overflow-x-auto overflow-y-hidden max-w-full scrollbar-none">
+        <li className="shrink-0">
           <Pill label="Alle" active={selectedGenre === null} onClick={() => vaelgGenre(null)} />
         </li>
         {genres.slice(0, 5).map((genre) => (
-          <li key={genre.id}>
+          <li key={genre.id} className="shrink-0">
             <Pill label={genre.name} active={selectedGenre === genre.id} onClick={() => vaelgGenre(genre.id)} />
           </li>
         ))}
       </ul>
-      <h2>Numre</h2>
+      <h2 className="text-brødtekst">Numre</h2>
       {loading && <p>Henter numre…</p>}
       {!loading && tracks.length === 0 && <p>Ingen numre i denne genre</p>}
       <ul>
