@@ -10,21 +10,21 @@
   --text-broedtekst: clamp(1rem, 2.5vw, 1.25rem);
 }
 
-body {
-  background-color: var(--color-baggrund);
-  color: white;
-  font-family: var(--font-sans);
-}
-
-h1 {
-  font-size: var(--text-overskrift);
-  font-weight: 500;
-}
-
-h2 {
-  font-size: var(--text-underoverskrift);
-}
-
-p {
-  font-size: var(--text-broedtekst);
+@layer base {
+  body {
+    background-color: var(--color-baggrund);
+    color: white;
+    font-family: var(--font-sans);
+  }
+  h1 {
+    font-size: var(--text-overskrift);
+    font-weight: 500;
+  }
+  h2 {
+    font-size: var(--text-underoverskrift);
+    font-weight: 500;
+  }
+  p {
+    font-size: var(--text-broedtekst);
+  }
 }
