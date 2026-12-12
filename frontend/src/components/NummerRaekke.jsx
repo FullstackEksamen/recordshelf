@@ -11,7 +11,7 @@ export default function NummerRaekke({ track, index }) {
       <span>{String(index + 1).padStart(2, "0")}</span>
       <div className="flex-1">
         <div className="font-bold">{track.title}</div>
-        <div>{track.artist}</div>
+        <div className="text-graa">{track.artist}</div>
       </div>
       <span className="hidden md:block">{track.genre}</span>
       <span>{formatTid(track.duration_sec)}</span>
