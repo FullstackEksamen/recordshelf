@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const formatTid = (sek) => {
   const minutter = Math.floor(sek / 60);
   const sekunder = sek % 60;
@@ -10,8 +12,12 @@ export default function NummerRaekke({ track, index }) {
       <div className="size-10 rounded-md bg-white/10" />
       <span>{String(index + 1).padStart(2, "0")}</span>
       <div className="flex-1">
-        <div className="font-bold">{track.title}</div>
-        <div className="text-graa">{track.artist}</div>
+        <Link to={`/release/${track.release_id}`} className="font-bold block hover:underline">
+          {track.title}
+        </Link>
+        <Link to={`/profil/${track.artist_id}`} className="text-graa block">
+          {track.artist}
+        </Link>
       </div>
       <span className="hidden md:block">{track.genre}</span>
       <span>{formatTid(track.duration_sec)}</span>

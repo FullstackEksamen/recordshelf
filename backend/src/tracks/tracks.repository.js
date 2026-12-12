@@ -2,7 +2,7 @@ import pool from "../db.js";
 
 export const getTracks = async (genre, search) => {
   let sql = `
-SELECT t.id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
+SELECT t.id, t.release_id, r.user_id AS artist_id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
 FROM tracks t
 JOIN genres g ON g.id = t.genre_id
 JOIN releases r ON r.id = t.release_id
@@ -30,7 +30,7 @@ WHERE t.public = true
 
 export const getTrackById = async (id) => {
   const result = await pool.query(
-    `SELECT t.id, t.title, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
+    `SELECT t.id, t.title, t.release_id, r.user_id AS artist_id, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
         FROM tracks t   
         JOIN genres g ON g.id = t.genre_id  
         JOIN releases r ON r.id = t.release_id
