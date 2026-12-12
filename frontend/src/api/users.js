@@ -1,0 +1,28 @@
+const API_URL = "http://localhost:3000/api";
+
+export async function getUser(id) {
+  const response = await fetch(`${API_URL}/users/${id}`);
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  return result;
+}
+
+export async function getUserReleases(id) {
+  const response = await fetch(`${API_URL}/users/${id}/releases`);
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  return result;
+}
+
+export async function getUserPlaylists(id) {
+  const response = await fetch(`${API_URL}/users/${id}/playlists`);
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  return result;
+}
