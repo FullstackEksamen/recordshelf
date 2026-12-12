@@ -1,28 +1,30 @@
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
+
+const links = [
+  { to: "/", label: "Udforsk" },
+  { to: "/feed", label: "Feed" },
+  { to: "/likes", label: "Likes" },
+  { to: "/historik", label: "Historik" },
+  { to: "/playlister", label: "Mine playlister" },
+];
 
 export default function AppLayout() {
   return (
-    <div>
-      <nav>
-        <ul className="nav-list flex gap-4 bg-red-50">
-          <li className="nav-item">
-            <Link to="/">Udforsk</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/feed">Feed</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/likes">Likes</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/historik">Historik</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/playlister">Mine playlister</Link>
-          </li>
+    <div className="flex flex-col md:flex-row">
+      <nav className="bg-baggrund fixed z-10 p-2 md:p-4 bottom-0 inset-x-0 md:static md:w-56 md:min-h-screen">
+        <ul className="flex justify-around md:flex-col md:justify-start">
+          {links.map((link) => (
+            <li key={link.to} className="p-2">
+              <NavLink to={link.to} className={({ isActive }) => `block rounded-full px-4 py-2 ${isActive ? "bg-white text-baggrund" : "text-white hover:bg-white/10"}`}>
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
-      <Outlet />
+      <main className="flex-1 pb-20 md:pb-0">
+        <Outlet />
+      </main>
     </div>
   );
 }
