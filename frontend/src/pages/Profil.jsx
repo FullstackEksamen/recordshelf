@@ -30,17 +30,19 @@ export default function Profil() {
 
   return (
     <div>
-      {loading && <p>Loading...</p>}
       {error && <p>{error.message}</p>}
       {user && (
         <div className="flex flex-col md:flex-row md:items-center gap-8 mt-10">
           <div className="shrink-0">
             <div className="size-32 md:size-48 rounded-full bg-white/10 shrink-0 bg-cover bg-center" />
           </div>
-          <div>
+          <div className="flex flex-col gap-2">
             <h1>{user.display_name}</h1>
-            <p>@{user.username}</p>
-            <p className="text-xs text-graa uppercase tracking-widest">{user.city}</p>
+            <div className="flex flex-row gap-1 text-xs text-graa uppercase tracking-widest">
+              <p className="text-xs tracking-widest">@{user.username}</p>
+              <p className="text-xs tracking-widest"> · </p>
+              <p className="text-xs tracking-widest">{user.city}</p>
+            </div>
             <p>{user.bio}</p>
             <span className="text-xs text-graa uppercase tracking-widest">
               {user.followers} followers · {user.following} following
