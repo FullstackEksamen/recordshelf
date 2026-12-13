@@ -1,0 +1,43 @@
+meta {
+  name: get likes - ok
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/users/1/likes
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+  newestLikeTrackId: 1
+}
+
+script:pre-request {
+  // nyt track med play + like fra user 1, så det garanteret er det nyeste like
+  const axios = require("axios");
+  const created = await axios.post("http://localhost:3000/api/tracks", {
+    title: "Nyeste like",
+    genre_id: 4,
+    release_id: 1,
+    duration_sec: 100
+  });
+  await axios.post(`http://localhost:3000/api/tracks/${created.data.id}/plays`, { user_id: 1, ms_played: 30000 });
+  await axios.post(`http://localhost:3000/api/tracks/${created.data.id}/likes`, { user_id: 1 });
+  bru.setVar("newestLikeTrackId", created.data.id);
+}
+
+tests {
+  test("giver 200 og en liste af likede tracks", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an("array").that.is.not.empty;
+    expect(res.body[0]).to.have.all.keys("id", "title", "artist", "artist_id", "duration_sec", "release_id", "genre", "liked_at");
+  });
+
+  // ORDER BY liked_at DESC → det like vi lige har lavet står først
+  test("nyeste like står først", function () {
+    expect(res.body[0].id).to.equal(String(bru.getVar("newestLikeTrackId")));
+  });
+}

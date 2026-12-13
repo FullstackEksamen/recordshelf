@@ -1,0 +1,21 @@
+meta {
+  name: get likes - invalid id
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/users/abc/likes
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("id som tekst giver 400 fra zod", function () {
+    expect(res.status).to.equal(400);
+  });
+}
