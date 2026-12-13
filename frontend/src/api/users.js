@@ -26,3 +26,12 @@ export async function getUserPlaylists(id) {
   }
   return result;
 }
+
+export async function getUserPlays(id) {
+  const response = await fetch(`${API_URL}/users/${id}/plays`);
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  return result;
+}
