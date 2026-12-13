@@ -19,10 +19,10 @@ export default function Playlister() {
 
   return (
     <div>
-      <h1>Playlister</h1>
+      <h1>Mine playlister</h1>
       {error && <p>{error.message}</p>}
       <Liste loading={loading} antal={playlists.length} tomTekst="Du har ikke oprettet nogen playlister endnu">
-        {playlists.map((playlist, index) => (
+        {playlists.map((playlist) => (
           <li key={playlist.id}>
             <Link to={`/playlister/${playlist.id}`} className="hover:underline flex items-center gap-4 p-3 rounded-2xl hover:bg-white/5">
               <p>{playlist.name}</p>
