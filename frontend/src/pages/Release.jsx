@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import { getRelease, getReleaseTracks } from "../api/releases.js";
 import NummerRaekke from "../components/NummerRaekke.jsx";
+import Liste from "../components/Liste.jsx";
 
 export default function Release() {
   const { id } = useParams();
@@ -33,8 +34,7 @@ export default function Release() {
         </div>
       )}
 
-      {loading && <p>Henter udgivelse…</p>}
-      {tracks.length > 0 && (
+      <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne udgivelse">
         <div>
           <h2 className="mb-2 mt-6">Numre</h2>
           <ul>
@@ -43,7 +43,7 @@ export default function Release() {
             ))}
           </ul>
         </div>
-      )}
+      </Liste>
     </div>
   );
 }

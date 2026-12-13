@@ -28,9 +28,12 @@ export const getPlaylistById = async (id) => {
 export const getPlaylistTracks = async (playlistId) => {
   const result = await pool.query(
     `
-        SELECT t.id, t.title, t.duration_sec, pt.position, pt.added_at
+        SELECT t.id, t.release_id, g.name AS genre, u.display_name AS artist, r.user_id AS artist_id, t.title, t.duration_sec, pt.position, pt.added_at
         FROM playlist_tracks pt
         JOIN tracks t ON t.id = pt.track_id
+        JOIN genres g ON g.id = t.genre_id
+        JOIN releases r ON r.id = t.release_id
+        JOIN users u ON u.id = r.user_id
         WHERE pt.playlist_id = $1 AND t.public = true
         ORDER BY pt.position ASC
     `,
