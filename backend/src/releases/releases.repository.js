@@ -26,8 +26,10 @@ export const getReleases = async (limit, sort, offset, search, order) => {
 export const getReleaseById = async (id) => {
   const result = await pool.query(
     `
-        SELECT * FROM releases
-        WHERE id = $1
+      SELECT r.id, r.user_id, u.display_name AS artist, r.title, r.type, r.release_date, r.cover_url, r.created_at 
+      FROM releases r 
+      JOIN users u ON u.id = r.user_id
+      WHERE r.id = $1
         `,
     [id],
   );
@@ -70,13 +72,17 @@ export const deleteRelease = async (id) => {
 export const getReleaseTracks = async (id) => {
   const result = await pool.query(
     `
-        SELECT r.id, t.id, t.release_id, t.genre_id, t.title, t.track_number, t.duration_sec, t.public, g.id, g.name 
+        SELECT t.id, t.release_id, t.title, t.track_number, t.duration_sec,
+          g.name AS genre,
+          u.display_name AS artist, r.user_id AS artist_id
         FROM releases r
         JOIN tracks t ON t.release_id = r.id
         JOIN genres g ON g.id = t.genre_id
-        WHERE r.id = $1
+        JOIN users u ON u.id = r.user_id
+        WHERE r.id = $1 AND t.public = true
+        ORDER BY t.track_number
         `,
     [id],
   );
-  return result.rowCount > 0 ? result.rows : result.rowCount;
+  return result.rows;
 };

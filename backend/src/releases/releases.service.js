@@ -34,7 +34,6 @@ export const deleteRelease = async (id) => {
 };
 
 export const getReleaseTracks = async (id) => {
-  const release = await releasesRepository.getReleaseTracks(id);
-  if (!release) throw new HttpError("Release not found", 404);
-  return release;
+  await getReleaseById(id);
+  return releasesRepository.getReleaseTracks(id);
 };
