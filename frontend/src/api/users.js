@@ -35,3 +35,12 @@ export async function getUserPlays(id) {
   }
   return result;
 }
+
+export async function getUserLikes(id) {
+  const response = await fetch(`${API_URL}/users/${id}/likes`);
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  return result;
+}
