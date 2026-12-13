@@ -34,16 +34,15 @@ export default function Release() {
         </div>
       )}
 
-      <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne udgivelse">
-        <div>
-          <h2 className="mb-2 mt-6">Numre</h2>
-          <ul>
-            {tracks.map((track, index) => (
-              <NummerRaekke track={track} index={index} key={track.id} />
-            ))}
-          </ul>
-        </div>
-      </Liste>
+      <div>
+        <h2 className="mb-2 mt-6">Numre</h2>
+
+        <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne udgivelse">
+          {tracks.map((track, index) => (
+            <NummerRaekke track={track} index={index} key={track.id} />
+          ))}
+        </Liste>
+      </div>
     </div>
   );
 }

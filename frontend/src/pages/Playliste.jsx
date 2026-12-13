@@ -32,16 +32,16 @@ export default function Playliste() {
         </div>
       )}
 
-      <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne playliste">
+     
         <div>
           <h2 className="mb-2 mt-6">Numre</h2>
-          <ul>
-            {tracks.map((track, index) => (
-              <NummerRaekke track={track} index={index} key={track.id} />
-            ))}
-          </ul>
+          
+            <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne playliste">
+              {tracks.map((track, index) => (
+                <NummerRaekke track={track} index={index} key={track.id} />
+              ))}
+            </Liste>
         </div>
-      </Liste>
     </div>
   );
 }
