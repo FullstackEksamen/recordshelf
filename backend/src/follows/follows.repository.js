@@ -33,3 +33,22 @@ export const getFollowing = async (userId) => {
   );
   return result.rows;
 };
+
+export const getFeed = async (userId) => {
+  const result = await pool.query(
+    `
+      SELECT t.id, t.title, u.display_name AS artist, r.user_id AS artist_id,
+      t.duration_sec, t.release_id, g.name AS genre, t.created_at
+      FROM follows f
+      JOIN releases r ON r.user_id = f.followed_id
+      JOIN tracks t ON t.release_id = r.id
+      JOIN genres g ON g.id = t.genre_id
+      JOIN users u ON u.id = r.user_id
+      WHERE f.follower_id = $1 AND t.public = true
+      ORDER BY t.created_at DESC
+      LIMIT 20
+    `,
+    [userId],
+  );
+  return result.rows;
+};

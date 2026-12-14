@@ -9,6 +9,15 @@ export async function getUser(id) {
   return result;
 }
 
+export async function getUserFeed(id) {
+  const response = await fetch(`${API_URL}/users/${id}/feed`);
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  return result;
+}
+
 export async function getUserReleases(id) {
   const response = await fetch(`${API_URL}/users/${id}/releases`);
   const result = await response.json();
