@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS likes, track_credits, follows, playlist_tracks, playlists, plays, tracks, genres, releases, users CASCADE;
+DROP TABLE IF EXISTS refresh_tokens, likes, track_credits, follows, playlist_tracks, playlists, plays, tracks, genres, releases, users CASCADE;
 
 -- REGULAR TABLES
 

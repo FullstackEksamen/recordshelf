@@ -1,3 +1,78 @@
+import { useState, useEffect } from "react";
+import { getGenres } from "../api/genres.js";
+import { getUserReleases } from "../api/users.js";
+import { useNavigate } from "react-router";
+import { createTrack } from "../api/tracks.js";
+
+const BRUGER_ID = 1;
+
 export default function Opret() {
-  return <h1>Opret</h1>;
+  const [title, setTitle] = useState("");
+  const [duration, setDuration] = useState("");
+  const [genreId, setGenreId] = useState("");
+  const [releaseId, setReleaseId] = useState("");
+  const [genres, setGenres] = useState([]);
+  const [releases, setReleases] = useState([]);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  function handleSubmit(e) {
+    e.preventDefault(); // stop browseren i at genindlæse siden
+    setError(null);
+    createTrack({
+      title: title,
+      duration_sec: Number(duration),
+      genre_id: Number(genreId),
+      release_id: Number(releaseId),
+    })
+      .then((track) => navigate(`/release/${releaseId}`))
+      .catch((err) => setError(err));
+  }
+
+  useEffect(() => {
+    getGenres().then((data) => setGenres(data));
+    getUserReleases(BRUGER_ID).then((data) => setReleases(data));
+  }, []);
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h1>Opret nummer</h1>
+      {error && <p className="text-accent">{error.message}</p>}
+
+      <label>
+        Titel
+        <input value={title} onChange={(e) => setTitle(e.target.value)} />
+      </label>
+
+      <label>
+        Varighed (sekunder)
+        <input type="number" value={duration} onChange={(e) => setDuration(e.target.value)} />
+      </label>
+
+      <label>
+        Genre
+        <select value={genreId} onChange={(e) => setGenreId(e.target.value)}>
+          <option value="">Vælg genre</option>
+          {genres.map((genre) => (
+            <option key={genre.id} value={genre.id}>
+              {genre.name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Udgivelse
+        <select value={releaseId} onChange={(e) => setReleaseId(e.target.value)}>
+          <option value="">Vælg udgivelse</option>
+          {releases.map((release) => (
+            <option key={release.id} value={release.id}>
+              {release.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="submit">Opret</button>
+    </form>
+  );
 }

@@ -2,7 +2,7 @@
 
 @theme {
   --color-baggrund: #191919;
-  --color-graa: #7e7e7e;
+  --color-graa: #9a9a9a;
   --color-accent: #de5a2c;
   --font-sans: "Poppins", sans-serif;
   --text-overskrift: clamp(2rem, 4vw, 4rem);
