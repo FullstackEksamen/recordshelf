@@ -31,7 +31,7 @@ export async function logoutUser(req, res) {
     httpOnly: true,
     secure: true,
     maxAge: undefined,
-    path: "/auth",
+    path: "/api/auth",
     sameSite: "lax",
   });
   res.sendStatus(204);

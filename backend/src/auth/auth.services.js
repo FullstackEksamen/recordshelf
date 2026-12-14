@@ -20,6 +20,7 @@ export async function registerUser(user) {
 
 export async function loginUser(loginData) {
   const user = await authRepository.getUserByUsername(loginData.username);
+  if (!user) throw new HttpError("Invalid username or password", 401);
   const ok = await argon2.verify(user.password, loginData.password);
   if (!ok) throw new HttpError("Invalid username or password", 401);
   const refreshToken = await issueRefresh(user.id);
@@ -31,7 +32,7 @@ export async function logoutUser(refreshToken) {
   const tokenHash = createHash("sha256").update(refreshToken).digest("hex");
   const result = await authRepository.getRefresh(tokenHash);
 
-  if (result) await authRepository.revokeFamily(result.id);
+  if (result) await authRepository.revokeFamily(result.family_id);
 }
 
 // Access Token Logic
@@ -55,7 +56,7 @@ export async function verifyAccess(token) {
 export function issueRefresh(userId, familyId = crypto.randomUUID()) {
   const token = randomBytes(32).toString("hex");
   const tokenHash = createHash("sha256").update(token).digest("hex");
-  authRepository.IssueRefresh(tokenHash, userId, familyId);
+  authRepository.issueRefresh(tokenHash, userId, familyId);
   return token;
 }
 
@@ -78,7 +79,7 @@ export async function verifyRefresh(token) {
 
   // Race condition logic
 
-  const won = await authRepository.revokeToken(tokenHash);
+  const won = await authRepository.revokeToken(result.id);
   if (!won) {
     await authRepository.revokeFamily(result.family_id);
     throw new HttpError("Session expired, please login again", 401);
