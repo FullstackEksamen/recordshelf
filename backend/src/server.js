@@ -11,10 +11,13 @@ import followsRouter from "./follows/follows.routes.js";
 import playsRouter from "./plays/plays.routes.js";
 import usersRouter from "./users/users.routes.js";
 import playlistsRouter from "./playlists/playlists.routes.js";
+import authRouter from "./auth/auth.routes.js";
+import cookieParser from "cookie-parser";
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+app.use(cookieParser());
 
 // Routes her når de er bygget
 app.use("/api/genres", genresRouter);
@@ -26,6 +29,7 @@ app.use("/api", userLikesRouter);
 app.use("/api/users/:id", followsRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/playlists", playlistsRouter);
+app.use("/api/auth", authRouter);
 
 app.get("/api/health", async (req, res) => {
   await pool.query("SELECT 1");
