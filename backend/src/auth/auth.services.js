@@ -1,0 +1,73 @@
+import { randomBytes } from "node:crypto";
+import * as jose from "jose";
+import * as argon2 from "argon2";
+import "dotenv/config";
+import * as authRepository from "./auth.repository.js";
+import HttpError from "../utils/HttpErrors.js";
+const secret = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET);
+
+// Signup / Register user logic
+
+export async function registerUser(user) {
+  const passwordHash = await argon2.hash(user.password);
+  const result = await authRepository.registerUser(user.username, passwordHash, user.display_name, user.city, user.bio, user.birth_date);
+  const refreshToken = await issueRefresh(result.id);
+  const accessToken = await signAccess(result.id);
+  return { result, refreshToken, accessToken };
+}
+
+// Login
+
+export async function loginUser(loginData) {
+  const user = await authRepository.getUserByUsername(loginData.username);
+  const ok = await argon2.verify(user.password, loginData.password);
+  if (!ok) throw new HttpError("Invalid username or password", 401);
+  const refreshToken = await issueRefresh(user.id);
+  const accessToken = await signAccess(user.id);
+  return { message: "Login successfull", refreshToken, accessToken };
+}
+
+// Access Token Logic
+
+export async function signAccess(user_id) {
+  if (!secret) throw new HttpError("Secret is not set", 500);
+  const token = await new jose.SignJWT({}).setProtectedHeader({ alg: "HS256" }).setSubject(String(user_id)).setIssuedAt().setIssuer("recordshelf-api").setAudience("recordshelf-app").setExpirationTime("5m").sign(secret);
+  return token;
+}
+
+export async function verifyAccess(token) {
+  const { payload } = await jose.jwtVerify(token, secret, {
+    algorithms: ["HS256"],
+    issuer: "recordshelf-api",
+    audience: "recordshelf-app",
+  });
+  return { id: payload.sub };
+}
+
+// Refresh Token Logic
+export function issueRefresh(userId, familyId = crypto.randomUUID()) {
+  const token = randomBytes(32).toString("hex");
+  authRepository.IssueRefresh(token, userId, familyId);
+  return token;
+}
+
+export async function verifyRefresh(token) {
+  if (!token) throw new HttpError("Session expired, please login again", 401);
+
+  const result = await authRepository.getRefresh(token);
+
+  if (!result) throw new HttpError("Session expired, please login again", 401);
+  if (result.revoked_at) {
+    await authRepository.revokeFamily(result.family_id);
+    throw new HttpError("Session expired, please login again", 401);
+  }
+
+  if (result.expires_at < new Date()) {
+    await authRepository.revokeToken(token);
+    throw new HttpError("Session expired, please login again", 401);
+  }
+
+  await authRepository.revokeToken(token);
+
+  return issueRefresh(result.user_id, result.family_id);
+}
