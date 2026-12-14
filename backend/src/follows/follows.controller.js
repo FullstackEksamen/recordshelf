@@ -33,3 +33,11 @@ export const getFollowing = async (req, res) => {
   const following = await followsService.getFollowing(userId);
   res.status(200).json(following);
 };
+
+export const getFeed = async (req, res) => {
+  const params = idParam.parse(req.params);
+  const userId = params.id;
+  const feed = await followsService.getFeed(userId);
+  res.status(200).json(feed);
+};
+
