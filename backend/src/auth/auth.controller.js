@@ -12,10 +12,30 @@ export async function registerUser(req, res) {
 export async function loginUser(req, res) {
   const loginData = loginUserDto.parse(req.body);
   const result = await authServices.loginUser(loginData);
-  res.status(201).json(result);
+  res
+    .cookie("refreshToken", result.refreshToken, {
+      httpOnly: true,
+      secure: true,
+      maxAge: 7 * 864e5,
+      path: "/auth",
+      sameSite: "lax",
+    })
+    .status(201)
+    .json({ message: result.message, accesstoken: result.accessToken });
 }
 
-// Access token
+export async function logoutUser(req, res) {
+  const refreshToken = req.cookies.refreshToken;
+  await authServices.logoutUser(refreshToken);
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: true,
+    maxAge: undefined,
+    path: "/auth",
+    sameSite: "lax",
+  });
+  res.sendStatus(204);
+}
 
 // Refresh token
 export async function verifyRefresh(req, res) {

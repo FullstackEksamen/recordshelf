@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import * as jose from "jose";
 import * as argon2 from "argon2";
 import "dotenv/config";
@@ -27,6 +27,13 @@ export async function loginUser(loginData) {
   return { message: "Login successfull", refreshToken, accessToken };
 }
 
+export async function logoutUser(refreshToken) {
+  const tokenHash = createHash("sha256").update(refreshToken).digest("hex");
+  const result = await authRepository.getRefresh(tokenHash);
+
+  if (result) await authRepository.revokeFamily(result.id);
+}
+
 // Access Token Logic
 
 export async function signAccess(user_id) {
@@ -47,14 +54,16 @@ export async function verifyAccess(token) {
 // Refresh Token Logic
 export function issueRefresh(userId, familyId = crypto.randomUUID()) {
   const token = randomBytes(32).toString("hex");
-  authRepository.IssueRefresh(token, userId, familyId);
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  authRepository.IssueRefresh(tokenHash, userId, familyId);
   return token;
 }
 
 export async function verifyRefresh(token) {
   if (!token) throw new HttpError("Session expired, please login again", 401);
+  const tokenHash = createHash("sha256").update(token).digest("hex");
 
-  const result = await authRepository.getRefresh(token);
+  const result = await authRepository.getRefresh(tokenHash);
 
   if (!result) throw new HttpError("Session expired, please login again", 401);
   if (result.revoked_at) {
@@ -63,11 +72,17 @@ export async function verifyRefresh(token) {
   }
 
   if (result.expires_at < new Date()) {
-    await authRepository.revokeToken(token);
+    await authRepository.revokeToken(result.id);
     throw new HttpError("Session expired, please login again", 401);
   }
 
-  await authRepository.revokeToken(token);
+  // Race condition logic
+
+  const won = await authRepository.revokeToken(tokenHash);
+  if (!won) {
+    await authRepository.revokeFamily(result.family_id);
+    throw new HttpError("Session expired, please login again", 401);
+  }
 
   return issueRefresh(result.user_id, result.family_id);
 }
