@@ -25,13 +25,14 @@ export async function getUserByUsername(username) {
 
 // Refresh logic
 
-export function IssueRefresh(token, userId, familyId) {
-  pool.query(
+export async function issueRefresh(token, userId, familyId) {
+  const result = await pool.query(
     `
-        INSERT INTO refresh_tokens VALUES (default, $2, $1, $3, now() + interval '7 days')
+        INSERT INTO refresh_tokens (user_id, token_hash, family_id, expires_at) VALUES ($1, $2, $3, now() + interval '7 days') RETURNING id, expires_at
         `,
-    [token, userId, familyId],
+    [userId, token, familyId],
   );
+  return result.rows[0];
 }
 
 export async function getRefresh(token) {
@@ -44,13 +45,14 @@ export async function getRefresh(token) {
   return result.rows[0];
 }
 
-export function revokeToken(token) {
-  pool.query(
+export async function revokeToken(id) {
+  const result = await pool.query(
     `
-        UPDATE refresh_tokens SET revoked_at = now() WHERE token_hash = $1
+        UPDATE refresh_tokens SET revoked_at = now() WHERE id = $1
         `,
-    [token],
+    [id],
   );
+  return result.rowCount === 1;
 }
 
 export async function revokeFamily(familyId) {
