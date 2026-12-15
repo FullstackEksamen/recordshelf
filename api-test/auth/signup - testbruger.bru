@@ -1,0 +1,30 @@
+meta {
+  name: signup - testbruger
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/auth/signup
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "mads",
+    "password": "hemmelig123",
+    "display_name": "Mads"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:300
+  baseUrl: http://localhost:3000
+}
+
+tests {
+  test("testbrugeren findes efter kaldet", function () {
+    expect(res.status).to.be.oneOf([201, 409]);
+  });
+}
