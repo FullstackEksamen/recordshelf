@@ -16,10 +16,6 @@ body:json {
   }
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // Postgres 23503 (foreign_key_violation) på playlist_id → 404
   test("ukendt playlist giver 404", function () {

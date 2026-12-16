@@ -11,14 +11,14 @@ delete {
 }
 
 vars:pre-request {
-  baseUrl: http://localhost:3000
   deleteTrackId: 1
 }
 
 script:pre-request {
   // opret et track at slette, så testen ikke fjerner seed-data
   const axios = require("axios");
-  const created = await axios.post("http://localhost:3000/api/tracks", {
+  const baseUrl = bru.interpolate("{{baseUrl}}");
+  const created = await axios.post(`${baseUrl}/api/tracks`, {
     title: "Slet mig",
     genre_id: 4,
     release_id: 1,

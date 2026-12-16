@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getMe } from "../api/me.js";
 import Afspiller from "../components/Afspiller.jsx";
 
 const links = [
@@ -14,6 +15,14 @@ const links = [
 export default function AppLayout() {
   const [aktueltNummer, setAktueltNummer] = useState(null);
   const [token, setToken] = useState(null);
+  const [bruger, setBruger] = useState(null);
+
+  useEffect(() => {
+    if (!token) return;
+    getMe(token)
+      .then((data) => setBruger(data))
+      .catch((err) => console.error(err));
+  }, [token]);
 
   return (
     <div className="flex flex-col md:flex-row">
@@ -29,8 +38,8 @@ export default function AppLayout() {
         </ul>
       </nav>
       <main className="flex-1 pb-40 md:pb-24">
-        <Outlet context={{ setAktueltNummer, setToken }} />
-        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} token={token} />}
+        <Outlet context={{ setAktueltNummer, setToken, bruger }} />
+        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} token={token} bruger={bruger} />}
       </main>
     </div>
   );

@@ -1,21 +1,24 @@
 import { useState, useEffect } from "react";
+import { useOutletContext } from "react-router";
 import { getUserPlays } from "../api/users.js";
 import Liste from "../components/Liste.jsx";
 import NummerRaekke from "../components/NummerRaekke.jsx";
 
-const BRUGER_ID = 1;
-
 export default function Historik() {
+  const { bruger } = useOutletContext();
   const [plays, setPlays] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getUserPlays(BRUGER_ID)
+    if (!bruger) return;
+    getUserPlays(bruger.id)
       .then((data) => setPlays(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, []);
+  }, [bruger?.id]);
+
+  if (!bruger) return <p>Du skal være logget ind for at se historik.</p>;
 
   return (
     <div>
@@ -23,7 +26,7 @@ export default function Historik() {
       {error && <p>{error.message}</p>}
       <Liste loading={loading} antal={plays.length} tomTekst="Du har ikke lyttet til noget endnu">
         {plays.map((play, index) => (
-          <NummerRaekke key={play.id} track={play} index={index} />
+          <NummerRaekke key={play.play_id} track={play} index={index} />
         ))}
       </Liste>
     </div>

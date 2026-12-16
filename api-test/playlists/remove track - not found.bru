@@ -10,10 +10,6 @@ delete {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // samme track som "remove track - ok" (seq 19) lige har fjernet
   test("samme fjernelse igen giver 404 Track not found on playlist", function () {

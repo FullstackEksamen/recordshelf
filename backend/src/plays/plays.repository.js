@@ -7,7 +7,7 @@ export const createPlay = async (userId, trackId, msPlayed) => {
 
 export const getPlaysByUserId = async (userId) => {
   const result = await pool.query(
-    `SELECT p.id, p.played_at, p.ms_played, t.id AS track_id, t.title, u.display_name AS artist, r.user_id AS artist_id, t.duration_sec, t.release_id, g.name AS genre
+    `SELECT p.id AS play_id, p.played_at, p.ms_played, t.id, t.title, u.display_name AS artist, r.user_id AS artist_id, t.duration_sec, t.release_id, g.name AS genre
         FROM plays p
         JOIN tracks t ON p.track_id = t.id
         JOIN genres g ON g.id = t.genre_id

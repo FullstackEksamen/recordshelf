@@ -5,13 +5,9 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/api/tracks/{{deleteLikeTrackId}}/likes/1
+  url: {{baseUrl}}/api/me/likes/tracks/{{deleteLikeTrackId}}
   body: none
-  auth: none
-}
-
-vars:pre-request {
-  baseUrl: http://localhost:3000
+  auth: inherit
 }
 
 tests {

@@ -10,10 +10,6 @@ get {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // playlist 8 er public = false i seed → skal behandles som ikke-fundet
   test("privat playlist giver 404", function () {

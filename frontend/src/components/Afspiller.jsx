@@ -2,18 +2,17 @@ import { useState, useEffect } from "react";
 import { createPlay, likeTrack } from "../api/tracks.js";
 import { formatTid } from "../utils/formatTid.js";
 
-const BRUGER_ID = 1;
-
-export default function Afspiller({ track, token }) {
+export default function Afspiller({ track, token, bruger }) {
   const [spillet, setSpillet] = useState(false);
   const [liked, setLiked] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    createPlay(track.id, BRUGER_ID, token, track.duration_sec * 1000)
+    if (!bruger) return;
+    createPlay(track.id, Number(bruger.id), track.duration_sec * 1000)
       .then(() => setSpillet(true))
       .catch((err) => setError(err));
-  }, [track.id]);
+  }, [track.id, bruger?.id]);
 
   function handleLike() {
     likeTrack(track.id, token)
@@ -22,7 +21,7 @@ export default function Afspiller({ track, token }) {
   }
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 md:left-[calc(50%+7rem)] w-[calc(100%-2rem)] max-w-250 flex items-center gap-4 rounded-full bg-[#333] py-2 pl-2 pr-6 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+    <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 md:left-[calc(50%+7rem)] w-[calc(100%-2rem)] max-w-220 flex items-center gap-4 rounded-full bg-[#333] py-2 pl-2 pr-6 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
       <div className="size-14 shrink-0 rounded-full bg-accent"></div>
 
       <div className="w-36 shrink-0 min-w-0">

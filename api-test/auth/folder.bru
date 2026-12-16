@@ -2,6 +2,6 @@ meta {
   name: auth
 }
 
-vars {
-  baseUrl: http://localhost:3000
+script:post-response {
+  bru.setVar("accessToken", res.body.accesstoken);
 }

@@ -10,10 +10,6 @@ delete {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // unfollower den follow "create follow - ok" (seq 1) oprettede
   test("giver 204 uden body", function () {

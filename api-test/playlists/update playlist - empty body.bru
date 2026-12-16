@@ -14,10 +14,6 @@ body:json {
   {}
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // samme playlist som "update playlist - ok" (seq 8) oprettede
   test("tom body giver 400 No data provided for update", function () {

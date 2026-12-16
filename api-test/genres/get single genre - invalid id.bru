@@ -10,10 +10,6 @@ get {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   test("ugyldigt id giver 400", function () {
     expect(res.status).to.equal(400);
