@@ -8,7 +8,16 @@ export async function login(username, password) {
   });
   const result = await response.json();
   if (!response.ok) {
-    throw new Error(result.message);
+    throw new Error(result.message, result.statusCode);
   }
-  return result;
+  return { message: result.message, accessToken: result.accessToken };
 }
+
+// export async function logout() {
+//   const response = await fetch(`${API_URL}/auth/logout`, {
+//     method: "POST",
+//     credentials: "include",
+//   });
+// }
+
+//returns message and accessToken
