@@ -10,10 +10,6 @@ delete {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // samme unfollow som "delete follow - ok" (seq 6) lige har slettet
   test("samme unfollow igen giver 404", function () {

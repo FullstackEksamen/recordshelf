@@ -16,14 +16,11 @@ body:json {
   }
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 script:pre-request {
   // user 1 følger ikke user 4 i seed; ryd op fra tidligere kørsel, ignorér 404
   const axios = require("axios");
-  await axios.delete("http://localhost:3000/api/users/4/followers/1", { validateStatus: () => true });
+  const baseUrl = bru.interpolate("{{baseUrl}}");
+  await axios.delete(`${baseUrl}/api/users/4/followers/1`).catch(() => {});
 }
 
 tests {

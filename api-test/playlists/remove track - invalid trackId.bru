@@ -10,10 +10,6 @@ delete {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   test("trackId som tekst giver 400 fra zod", function () {
     expect(res.status).to.equal(400);

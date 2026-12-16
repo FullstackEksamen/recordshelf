@@ -14,10 +14,6 @@ body:json {
   {}
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   test("tom body giver 400", function () {
     expect(res.status).to.equal(400);
