@@ -4,6 +4,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import AppLayout from "./layouts/AppLayout.jsx";
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 import Feed from "./pages/Feed.jsx";
 import Udforsk from "./pages/Udforsk.jsx";
 import Likes from "./pages/Likes.jsx";
@@ -21,6 +23,8 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <Udforsk /> },
+      { path: "login", element: <Login /> },
+      { path: "register", element: <Register /> },
       { path: "feed", element: <Feed /> },
       { path: "likes", element: <Likes /> },
       { path: "historik", element: <Historik /> },
@@ -39,4 +43,3 @@ createRoot(document.getElementById("root")).render(
     <RouterProvider router={router} />
   </StrictMode>,
 );
-
