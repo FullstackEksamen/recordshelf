@@ -16,11 +16,13 @@ body:json {
     "genre_id": 4,
     "release_id": 1,
     "duration_sec": 100,
-    "track_number": "4",
     "public": true
   }
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
+tests {
+  test("nyt track giver 201 og den nye række", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.title).to.equal("Test");
+  });
 }

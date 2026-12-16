@@ -1,0 +1,25 @@
+meta {
+  name: login - ok
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "mads",
+    "password": "hemmelig123"
+  }
+}
+
+tests {
+  test("giver 201 og et access token", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.accesstoken).to.be.a("string");
+  });
+}

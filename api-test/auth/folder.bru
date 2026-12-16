@@ -1,0 +1,7 @@
+meta {
+  name: auth
+}
+
+script:post-response {
+  bru.setVar("accessToken", res.body.accesstoken);
+}

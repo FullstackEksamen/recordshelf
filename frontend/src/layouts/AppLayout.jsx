@@ -1,5 +1,7 @@
-import { NavLink, Outlet } from "react-router";
-import Profil from "../components/Profil";
+import { NavLink, Outlet, Link } from "react-router";
+import { useState, useEffect } from "react";
+import { getMe } from "../api/me.js";
+import Afspiller from "../components/Afspiller.jsx";
 
 const links = [
   { to: "/", label: "Udforsk" },
@@ -10,24 +12,63 @@ const links = [
 ];
 
 export default function AppLayout() {
+  const [aktueltNummer, setAktueltNummer] = useState(null);
+  const [token, setToken] = useState(null);
+  const [bruger, setBruger] = useState(null);
+
+  useEffect(() => {
+    if (!token) return;
+    getMe(token)
+      .then((data) => setBruger(data))
+      .catch((err) => console.error(err));
+  }, [token]);
+
   return (
     <div className="flex flex-col md:flex-row">
-      <nav className="bg-baggrund fixed z-10 p-2 md:p-4 bottom-0 inset-x-0 md:static md:w-56 md:min-h-screen">
-        <ul className="flex justify-around md:flex-col md:justify-start h-full gap-100%">
-          <ul className="flex justify-around md:flex-col md:justify-start">
+      <nav className="bg-baggrund fixed z-10 bottom-0 inset-x-0 p-2 md:sticky md:top-4 md:bottom-auto md:self-start md:m-4 md:h-[calc(100vh-2rem)] md:w-60 md:shrink-0 md:rounded-3xl md:bg-white/6 md:p-2 md:flex md:flex-col md:justify-between md:overflow-hidden">
+        <div>
+          <div className="hidden z-10 md:block absolute inset-x-0 top-0 h-14 bg-linear-to-b from-black/95 to-transparent pointer-events-none" />
+
+          <img src="../public/logo/recordshelf-logo-farve.png" alt="Recordshelf logo" className="hidden z-0 md:block absolute left-1/2 -translate-x-1/2 -top-30 w-48 pointer-events-none" />
+
+          <Link to="/" className="hidden md:block relative pl-14 pt-3 pb-10 text-xl font-medium text-baggrund">
+            recordshelf
+          </Link>
+
+          <ul className="flex justify-around md:flex-col md:gap-0.5">
             {links.map((link) => (
-              <li key={link.to} className="md:py-2">
-                <NavLink to={link.to} className={({ isActive }) => `block rounded-full px-4 py-2 ${isActive ? "bg-white text-baggrund" : "text-white hover:bg-white/10"}`}>
+              <li key={link.to}>
+                <NavLink to={link.to} className={({ isActive }) => `flex h-10 items-center rounded-2xl px-4 text-[15px] ${isActive ? "bg-white text-baggrund" : "text-white hover:bg-white/10"}`}>
                   {link.label}
                 </NavLink>
               </li>
             ))}
           </ul>
-          <Profil></Profil>
-        </ul>
+        </div>
+        <div className="hidden md:flex md:flex-col md:gap-2">
+          <Link to="/opret" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-white font-medium text-baggrund text-[15px]">
+            <span>+</span>
+            Opret nummer
+          </Link>
+
+          <p className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</p>
+
+          {bruger ? (
+            <div className="flex h-12 items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5">
+              <div className="size-8 shrink-0 rounded-full bg-accent" />
+              <span className="truncate font-medium text-[15px]">{bruger.display_name}</span>
+            </div>
+          ) : (
+            <Link to="/login" className="flex h-12 items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5 hover:bg-white/15">
+              <div className="size-8 shrink-0 rounded-full bg-white/20" />
+              <span className="font-medium text-[15px]">Log ind</span>
+            </Link>
+          )}
+        </div>
       </nav>
-      <main className="flex-1 pb-20 md:pb-0">
-        <Outlet />
+      <main className="flex-1 pb-40 md:pb-24">
+        <Outlet context={{ setAktueltNummer, setToken, bruger }} />
+        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} token={token} bruger={bruger} />}
       </main>
     </div>
   );

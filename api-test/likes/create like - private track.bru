@@ -5,24 +5,15 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/api/tracks/60/likes
-  body: json
-  auth: none
-}
-
-body:json {
-  {
-    "user_id": 1
-  }
-}
-
-vars:pre-request {
-  baseUrl: http://localhost:3000
+  url: {{baseUrl}}/api/me/likes/tracks/60
+  body: none
+  auth: inherit
 }
 
 tests {
   // track 60 er public = false i seed → skal behandles som ikke-fundet
   test("privat track giver 404", function () {
     expect(res.status).to.equal(404);
+    expect(res.body.message).to.equal("Track not found");
   });
 }

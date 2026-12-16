@@ -4,7 +4,7 @@ import { getUserReleases } from "../api/users.js";
 import { useNavigate } from "react-router";
 import { createTrack } from "../api/tracks.js";
 
-const BRUGER_ID = 1;
+const BRUGER_ID = 2;
 
 export default function Opret() {
   const [title, setTitle] = useState("");
@@ -41,17 +41,17 @@ export default function Opret() {
 
       <label>
         Titel
-        <input value={title} onChange={(e) => setTitle(e.target.value)} />
+        <input value={title} required onChange={(e) => setTitle(e.target.value)} />
       </label>
 
       <label>
         Varighed (sekunder)
-        <input type="number" value={duration} onChange={(e) => setDuration(e.target.value)} />
+        <input type="number" value={duration} required onChange={(e) => setDuration(e.target.value)} />
       </label>
 
       <label>
         Genre
-        <select value={genreId} onChange={(e) => setGenreId(e.target.value)}>
+        <select value={genreId} required onChange={(e) => setGenreId(e.target.value)}>
           <option value="">Vælg genre</option>
           {genres.map((genre) => (
             <option key={genre.id} value={genre.id}>
@@ -63,7 +63,7 @@ export default function Opret() {
 
       <label>
         Udgivelse
-        <select value={releaseId} onChange={(e) => setReleaseId(e.target.value)}>
+        <select value={releaseId} required onChange={(e) => setReleaseId(e.target.value)}>
           <option value="">Vælg udgivelse</option>
           {releases.map((release) => (
             <option key={release.id} value={release.id}>

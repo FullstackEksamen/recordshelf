@@ -10,10 +10,6 @@ get {
   auth: none
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   // user 2 følges af user 1 i seed
   test("giver 200 og en liste af brugere", function () {

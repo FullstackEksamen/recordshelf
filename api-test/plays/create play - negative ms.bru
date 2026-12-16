@@ -17,10 +17,6 @@ body:json {
   }
 }
 
-vars:pre-request {
-  baseUrl: http://localhost:3000
-}
-
 tests {
   test("negativ ms_played giver 400 fra zod", function () {
     expect(res.status).to.equal(400);
