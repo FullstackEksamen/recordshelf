@@ -8,9 +8,9 @@
 -- så relationerne er lette at læse, og sætter tællerne bagefter.
 -- Data overholder reglerne: likes kun efter en afspilning, ikke egne numre, private numre kun for
 -- uploader og krediterede, max 50 likes pr. dag, ingen afspilninger af releases med fremtidig dato.
-
+ 
 BEGIN;
-
+ 
 INSERT INTO genres (id, name) OVERRIDING SYSTEM VALUE VALUES
   (1, 'Pop'),
   (2, 'Hip hop'),
@@ -27,7 +27,7 @@ INSERT INTO genres (id, name) OVERRIDING SYSTEM VALUE VALUES
   (13, 'Trap'),
   (14, 'Elektronisk'),
   (15, 'Lo-fi');
-
+ 
 INSERT INTO users (id, username, password, display_name, city, bio, birth_date, created_at) OVERRIDING SYSTEM VALUE VALUES
   (1, 'ceciliej', '$2b$10$PLACEHOLDERHASHFORDEVSEEDONLY', 'Cecilie', 'Silkeborg', 'Altid på jagt efter næste sommerhit.', '1992-10-20', '2025-03-08 07:00:43'),
   (2, 'kevinm', '$2b$10$PLACEHOLDERHASHFORDEVSEEDONLY', 'Kevin', NULL, 'Live-musiker, der endelig har fået et studie.', '1999-04-01', '2025-04-22 01:35:51'),
@@ -84,61 +84,61 @@ INSERT INTO users (id, username, password, display_name, city, bio, birth_date, 
   (53, 'luckylewis', '$2b$10$PLACEHOLDERHASHFORDEVSEEDONLY', 'Lucky Lewis', 'Houston', 'Mixer for andre om dagen og laver egen musik om natten.', '1996-04-18', '2024-08-02 04:34:31'),
   (54, 'rasmusb', '$2b$10$PLACEHOLDERHASHFORDEVSEEDONLY', 'Rasmus Bruun', 'Vejle', 'Pop, dance og lidt for meget på repeat.', '2005-08-18', '2025-01-03 05:10:06'),
   (55, 'lineb', '$2b$10$PLACEHOLDERHASHFORDEVSEEDONLY', 'Line Bech', 'Kolding', NULL, '2005-07-05', '2025-01-11 14:23:02');
-
-INSERT INTO releases (id, user_id, title, type, release_date, created_at) OVERRIDING SYSTEM VALUE VALUES
-  (1, 2, 'Cruel Summer Rain', 'single', '2025-11-29', '2025-09-07 19:09:36'),
-  (2, 3, 'Pretty Lies', 'single', '2026-11-04', '2026-05-01 11:21:17'),
-  (3, 4, 'Golden Money', 'single', '2026-03-27', '2025-06-15 15:29:49'),
-  (4, 5, 'Hollywood Tears', 'single', '2025-01-23', '2024-12-26 23:24:26'),
-  (5, 9, 'Paper Gasoline', 'single', '2025-10-18', '2024-05-09 01:45:35'),
-  (6, 10, 'Late Night Nights', 'single', '2025-04-09', '2025-01-10 10:33:02'),
-  (7, 12, 'Fast Angels', 'single', '2025-12-14', '2025-09-18 08:12:19'),
-  (8, 13, 'Silver Habits', 'single', '2026-02-19', '2025-07-23 00:34:43'),
-  (9, 14, 'Dangerous Angels', 'single', '2025-02-23', '2025-01-11 13:53:56'),
-  (10, 15, 'Left On Read', 'single', '2026-07-03', '2025-07-29 17:21:56'),
-  (11, 16, 'Wild Dreams', 'single', '2026-07-17', '2026-03-27 02:09:48'),
-  (12, 17, 'Fast Parade', 'single', '2026-06-20', '2025-07-06 08:20:37'),
-  (13, 21, 'Velvet Habits', 'ep', '2025-04-30', '2025-02-14 06:18:11'),
-  (14, 22, 'Same Old Song', 'ep', '2026-03-12', '2025-02-02 23:00:31'),
-  (15, 24, 'Cherry Kiss', 'ep', '2026-03-01', '2025-09-29 04:39:26'),
-  (16, 25, 'Late Night Kiss', 'single', '2025-11-19', '2025-05-17 06:55:17'),
-  (17, 26, 'Lonely Kiss', 'single', '2026-05-10', '2024-08-29 16:58:45'),
-  (18, 27, 'Worth The Wait', 'single', '2026-05-08', '2025-12-04 11:30:03'),
-  (19, 28, 'Gone By Morning', 'ep', '2027-03-25', '2024-02-03 14:21:07'),
-  (20, 29, 'Pull Up', 'single', '2025-04-14', '2024-07-05 10:32:33'),
-  (21, 33, 'Sunset Angels', 'single', '2026-02-03', '2024-07-19 19:30:41'),
-  (22, 34, 'Lonely Angels', 'single', '2025-09-27', '2024-11-28 01:23:50'),
-  (23, 36, 'Golden Angels', 'single', '2025-01-29', '2025-01-17 23:33:40'),
-  (24, 37, 'Hold That Thought', 'single', '2026-08-10', '2026-03-17 16:03:02'),
-  (25, 38, 'Crazy Fever', 'single', '2025-06-19', '2025-03-04 12:59:26'),
-  (26, 39, 'Late Night Mirror', 'single', '2026-02-18', '2025-10-01 08:47:51'),
-  (27, 40, 'Fast Money', 'album', '2025-11-19', '2025-09-17 21:07:03'),
-  (28, 41, 'Stay Up Late', 'single', '2026-06-15', '2025-09-16 15:20:36'),
-  (29, 45, 'Back To You', 'single', '2026-09-26', '2026-09-04 11:48:41'),
-  (30, 46, 'Last Lies', 'album', '2025-08-25', '2025-05-05 16:40:10'),
-  (31, 48, 'Faded Habits', 'single', '2025-06-19', '2025-06-01 19:50:55'),
-  (32, 49, 'Lights Out', 'single', '2025-06-04', '2024-10-08 07:15:55'),
-  (33, 50, 'Lost Ghost', 'single', '2026-11-08', '2025-12-25 23:42:12'),
-  (34, 51, 'Sugar Mirror', 'single', '2026-06-12', '2026-01-16 08:57:02'),
-  (35, 52, 'Fast Tears', 'single', '2027-03-07', '2024-08-13 06:02:26'),
-  (36, 53, 'Sunset Signals', 'single', '2025-03-31', '2024-10-08 00:52:01'),
-  (37, 2, 'Bad Decisions', 'single', '2026-01-30', '2025-09-23 18:02:22'),
-  (38, 3, 'Fast Static', 'single', '2026-01-29', '2025-03-10 09:22:14'),
-  (39, 4, 'Velvet Paradise', 'single', '2025-03-12', '2025-03-08 19:24:40'),
-  (40, 5, 'Dangerous Thunder', 'single', '2025-12-30', '2025-05-04 15:51:33'),
-  (41, 9, 'Saturday Night Again', 'single', '2026-09-24', '2025-05-23 14:31:04'),
-  (42, 10, 'Sugar Hearts', 'single', '2025-12-18', '2025-07-27 23:41:04'),
-  (43, 12, 'Phone Down', 'single', '2025-08-13', '2025-07-01 07:06:50'),
-  (44, 13, 'Blue Nights', 'single', '2026-08-16', '2025-03-08 09:32:11'),
-  (45, 15, 'Heavy Diamonds (demo)', 'single', NULL, '2025-09-30 15:01:52'),
-  (46, 33, 'Highway Money (demo)', 'single', NULL, '2025-11-02 19:15:38'),
-  (47, 21, 'Dirty Motel (demo)', 'single', NULL, '2026-07-10 15:12:10'),
-  (48, 51, 'Heavy Fever (demo)', 'single', NULL, '2025-02-20 22:38:41'),
-  (49, 51, 'Two Hearts One Road (demo)', 'single', NULL, '2026-02-04 17:57:05'),
-  (50, 51, 'Faded Fever (demo)', 'single', NULL, '2025-10-10 00:56:52'),
-  (51, 3, 'Wild Thunder (demo)', 'single', NULL, '2025-10-17 08:45:40'),
-  (52, 37, 'Dangerous Nights (demo)', 'single', NULL, '2025-02-23 08:54:47');
-
+ 
+INSERT INTO releases (id, user_id, title, type, release_date, created_at, cover_url) OVERRIDING SYSTEM VALUE VALUES
+  (1, 2, 'Cruel Summer Rain', 'single', '2025-11-29', '2025-09-07 19:09:36', '/covers/cover-01.svg'),
+  (2, 3, 'Pretty Lies', 'single', '2026-11-04', '2026-05-01 11:21:17', '/covers/cover-02.svg'),
+  (3, 4, 'Golden Money', 'single', '2026-03-27', '2025-06-15 15:29:49', '/covers/cover-03.svg'),
+  (4, 5, 'Hollywood Tears', 'single', '2025-01-23', '2024-12-26 23:24:26', '/covers/cover-04.svg'),
+  (5, 9, 'Paper Gasoline', 'single', '2025-10-18', '2024-05-09 01:45:35', '/covers/cover-05.svg'),
+  (6, 10, 'Late Night Nights', 'single', '2025-04-09', '2025-01-10 10:33:02', '/covers/cover-06.svg'),
+  (7, 12, 'Fast Angels', 'single', '2025-12-14', '2025-09-18 08:12:19', '/covers/cover-07.svg'),
+  (8, 13, 'Silver Habits', 'single', '2026-02-19', '2025-07-23 00:34:43', '/covers/cover-08.svg'),
+  (9, 14, 'Dangerous Angels', 'single', '2025-02-23', '2025-01-11 13:53:56', '/covers/cover-09.svg'),
+  (10, 15, 'Left On Read', 'single', '2026-07-03', '2025-07-29 17:21:56', '/covers/cover-10.svg'),
+  (11, 16, 'Wild Dreams', 'single', '2026-07-17', '2026-03-27 02:09:48', '/covers/cover-11.svg'),
+  (12, 17, 'Fast Parade', 'single', '2026-06-20', '2025-07-06 08:20:37', '/covers/cover-12.svg'),
+  (13, 21, 'Velvet Habits', 'ep', '2025-04-30', '2025-02-14 06:18:11', '/covers/cover-13.svg'),
+  (14, 22, 'Same Old Song', 'ep', '2026-03-12', '2025-02-02 23:00:31', '/covers/cover-14.svg'),
+  (15, 24, 'Cherry Kiss', 'ep', '2026-03-01', '2025-09-29 04:39:26', '/covers/cover-15.svg'),
+  (16, 25, 'Late Night Kiss', 'single', '2025-11-19', '2025-05-17 06:55:17', '/covers/cover-01.svg'),
+  (17, 26, 'Lonely Kiss', 'single', '2026-05-10', '2024-08-29 16:58:45', '/covers/cover-02.svg'),
+  (18, 27, 'Worth The Wait', 'single', '2026-05-08', '2025-12-04 11:30:03', '/covers/cover-03.svg'),
+  (19, 28, 'Gone By Morning', 'ep', '2027-03-25', '2024-02-03 14:21:07', '/covers/cover-04.svg'),
+  (20, 29, 'Pull Up', 'single', '2025-04-14', '2024-07-05 10:32:33', '/covers/cover-05.svg'),
+  (21, 33, 'Sunset Angels', 'single', '2026-02-03', '2024-07-19 19:30:41', '/covers/cover-06.svg'),
+  (22, 34, 'Lonely Angels', 'single', '2025-09-27', '2024-11-28 01:23:50', '/covers/cover-07.svg'),
+  (23, 36, 'Golden Angels', 'single', '2025-01-29', '2025-01-17 23:33:40', '/covers/cover-08.svg'),
+  (24, 37, 'Hold That Thought', 'single', '2026-08-10', '2026-03-17 16:03:02', '/covers/cover-09.svg'),
+  (25, 38, 'Crazy Fever', 'single', '2025-06-19', '2025-03-04 12:59:26', '/covers/cover-10.svg'),
+  (26, 39, 'Late Night Mirror', 'single', '2026-02-18', '2025-10-01 08:47:51', '/covers/cover-11.svg'),
+  (27, 40, 'Fast Money', 'album', '2025-11-19', '2025-09-17 21:07:03', '/covers/cover-12.svg'),
+  (28, 41, 'Stay Up Late', 'single', '2026-06-15', '2025-09-16 15:20:36', '/covers/cover-13.svg'),
+  (29, 45, 'Back To You', 'single', '2026-09-26', '2026-09-04 11:48:41', '/covers/cover-14.svg'),
+  (30, 46, 'Last Lies', 'album', '2025-08-25', '2025-05-05 16:40:10', '/covers/cover-15.svg'),
+  (31, 48, 'Faded Habits', 'single', '2025-06-19', '2025-06-01 19:50:55', '/covers/cover-01.svg'),
+  (32, 49, 'Lights Out', 'single', '2025-06-04', '2024-10-08 07:15:55', '/covers/cover-02.svg'),
+  (33, 50, 'Lost Ghost', 'single', '2026-11-08', '2025-12-25 23:42:12', '/covers/cover-03.svg'),
+  (34, 51, 'Sugar Mirror', 'single', '2026-06-12', '2026-01-16 08:57:02', '/covers/cover-04.svg'),
+  (35, 52, 'Fast Tears', 'single', '2027-03-07', '2024-08-13 06:02:26', '/covers/cover-05.svg'),
+  (36, 53, 'Sunset Signals', 'single', '2025-03-31', '2024-10-08 00:52:01', '/covers/cover-06.svg'),
+  (37, 2, 'Bad Decisions', 'single', '2026-01-30', '2025-09-23 18:02:22', '/covers/cover-07.svg'),
+  (38, 3, 'Fast Static', 'single', '2026-01-29', '2025-03-10 09:22:14', '/covers/cover-08.svg'),
+  (39, 4, 'Velvet Paradise', 'single', '2025-03-12', '2025-03-08 19:24:40', '/covers/cover-09.svg'),
+  (40, 5, 'Dangerous Thunder', 'single', '2025-12-30', '2025-05-04 15:51:33', '/covers/cover-10.svg'),
+  (41, 9, 'Saturday Night Again', 'single', '2026-09-24', '2025-05-23 14:31:04', '/covers/cover-11.svg'),
+  (42, 10, 'Sugar Hearts', 'single', '2025-12-18', '2025-07-27 23:41:04', '/covers/cover-12.svg'),
+  (43, 12, 'Phone Down', 'single', '2025-08-13', '2025-07-01 07:06:50', '/covers/cover-13.svg'),
+  (44, 13, 'Blue Nights', 'single', '2026-08-16', '2025-03-08 09:32:11', '/covers/cover-14.svg'),
+  (45, 15, 'Heavy Diamonds (demo)', 'single', NULL, '2025-09-30 15:01:52', '/covers/cover-15.svg'),
+  (46, 33, 'Highway Money (demo)', 'single', NULL, '2025-11-02 19:15:38', '/covers/cover-01.svg'),
+  (47, 21, 'Dirty Motel (demo)', 'single', NULL, '2026-07-10 15:12:10', '/covers/cover-02.svg'),
+  (48, 51, 'Heavy Fever (demo)', 'single', NULL, '2025-02-20 22:38:41', '/covers/cover-03.svg'),
+  (49, 51, 'Two Hearts One Road (demo)', 'single', NULL, '2026-02-04 17:57:05', '/covers/cover-04.svg'),
+  (50, 51, 'Faded Fever (demo)', 'single', NULL, '2025-10-10 00:56:52', '/covers/cover-05.svg'),
+  (51, 3, 'Wild Thunder (demo)', 'single', NULL, '2025-10-17 08:45:40', '/covers/cover-06.svg'),
+  (52, 37, 'Dangerous Nights (demo)', 'single', NULL, '2025-02-23 08:54:47', '/covers/cover-07.svg');
+ 
 INSERT INTO tracks (id, release_id, genre_id, title, track_number, duration_sec, public, created_at) OVERRIDING SYSTEM VALUE VALUES
   (1, 1, 11, 'Cruel Summer Rain', 1, 107, true, '2025-09-07 19:09:36'),
   (2, 2, 13, 'Pretty Lies', 1, 303, true, '2026-05-01 11:21:17'),
@@ -207,7 +207,7 @@ INSERT INTO tracks (id, release_id, genre_id, title, track_number, duration_sec,
   (65, 50, 5, 'Faded Fever (demo)', 1, 208, true, '2025-10-10 00:56:52'),
   (66, 51, 10, 'Wild Thunder (demo)', 1, 91, true, '2025-10-17 08:45:40'),
   (67, 52, 10, 'Dangerous Nights (demo)', 1, 265, true, '2025-02-23 08:54:47');
-
+ 
 INSERT INTO track_credits (track_id, user_id, role) VALUES
   (1, 39, 'vokal'),
   (1, 25, 'master'),
@@ -256,7 +256,7 @@ INSERT INTO track_credits (track_id, user_id, role) VALUES
   (63, 21, 'guitar'),
   (64, 14, 'keys'),
   (64, 38, 'keys');
-
+ 
 INSERT INTO playlists (id, user_id, name, public, created_at) OVERRIDING SYSTEM VALUE VALUES
   (1, 1, 'bangers', true, '2025-12-31 15:09:39'),
   (2, 26, 'gym', true, '2024-04-15 00:21:35'),
@@ -268,7 +268,7 @@ INSERT INTO playlists (id, user_id, name, public, created_at) OVERRIDING SYSTEM 
   (8, 36, 'dansegulvet', false, '2026-02-03 09:00:48'),
   (9, 25, 'søndagsro', true, '2024-07-16 12:43:22'),
   (10, 1, 'til køkkenet', true, '2026-09-16 22:41:39');
-
+ 
 INSERT INTO playlist_tracks (playlist_id, track_id, position, added_at) VALUES
   (1, 30, 1, '2026-07-23 21:34:20'),
   (1, 49, 2, '2026-11-19 01:25:43'),
@@ -311,7 +311,7 @@ INSERT INTO playlist_tracks (playlist_id, track_id, position, added_at) VALUES
   (10, 65, 2, '2026-10-11 06:41:50'),
   (10, 9, 3, '2026-09-28 06:52:28'),
   (10, 41, 4, '2026-11-05 11:34:51');
-
+ 
 INSERT INTO plays (user_id, track_id, played_at, ms_played) VALUES
   (11, 28, '2025-02-06 12:26:10', 14621),
   (35, 67, '2025-04-02 14:22:11', 265000),
@@ -412,7 +412,7 @@ INSERT INTO plays (user_id, track_id, played_at, ms_played) VALUES
   (1, 52, '2026-11-15 16:18:24', 195000),
   (28, 52, '2026-11-19 11:22:29', 195000),
   (19, 12, '2026-11-22 00:25:44', 150112);
-
+ 
 INSERT INTO likes (user_id, track_id, created_at) VALUES
   (35, 67, '2025-04-10 19:18:58'),
   (51, 9, '2025-04-25 18:21:10'),
@@ -467,7 +467,7 @@ INSERT INTO likes (user_id, track_id, created_at) VALUES
   (1, 52, '2026-11-25 10:30:02'),
   (28, 52, '2026-11-19 13:41:33'),
   (19, 12, '2026-11-23 03:29:14');
-
+ 
 INSERT INTO follows (follower_id, followed_id, created_at) VALUES
   (40, 53, '2026-08-29 23:35:39'),
   (1, 2, '2025-06-15 01:23:19'),
@@ -523,7 +523,7 @@ INSERT INTO follows (follower_id, followed_id, created_at) VALUES
   (30, 4, '2026-11-02 05:02:24'),
   (7, 15, '2026-01-02 12:22:16'),
   (1, 3, '2025-11-16 06:40:03');
-
+ 
 -- Sæt id-tællerne, så nye rækker fra API'et ikke støder ind i de faste id'er
 SELECT setval(pg_get_serial_sequence('genres', 'id'), (SELECT MAX(id) FROM genres));
 SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users));
@@ -531,10 +531,11 @@ SELECT setval(pg_get_serial_sequence('releases', 'id'), (SELECT MAX(id) FROM rel
 SELECT setval(pg_get_serial_sequence('tracks', 'id'), (SELECT MAX(id) FROM tracks));
 SELECT setval(pg_get_serial_sequence('playlists', 'id'), (SELECT MAX(id) FROM playlists));
 SELECT setval(pg_get_serial_sequence('plays', 'id'), (SELECT MAX(id) FROM plays));
-
+ 
 UPDATE users SET updated_at = created_at;
 UPDATE releases SET updated_at = created_at;
 UPDATE tracks SET updated_at = created_at;
 UPDATE playlists SET updated_at = created_at;
-
+ 
 COMMIT;
+ 

@@ -1,0 +1,18 @@
+<svg width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_280_138)">
+<rect width="480" height="480" fill="#F1C43C"/>
+<rect x="90" y="-200" width="36" height="900" transform="rotate(30 90 -200)" fill="#110F14"/>
+<rect x="180" y="-200" width="36" height="900" transform="rotate(30 180 -200)" fill="#110F14"/>
+<rect x="270" y="-200" width="36" height="900" transform="rotate(30 270 -200)" fill="#110F14"/>
+<rect x="360" y="-200" width="36" height="900" transform="rotate(30 360 -200)" fill="#110F14"/>
+<rect x="450" y="-200" width="36" height="900" transform="rotate(30 450 -200)" fill="#110F14"/>
+<rect x="540" y="-200" width="36" height="900" transform="rotate(30 540 -200)" fill="#110F14"/>
+<rect x="630" y="-200" width="36" height="900" transform="rotate(30 630 -200)" fill="#110F14"/>
+<circle cx="240" cy="240" r="70" fill="#E43430"/>
+</g>
+<defs>
+<clipPath id="clip0_280_138">
+<rect width="480" height="480" fill="white"/>
+</clipPath>
+</defs>
+</svg>
