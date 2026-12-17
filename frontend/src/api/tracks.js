@@ -1,10 +1,14 @@
 const API_URL = "http://localhost:3000/api";
 
-export async function getTracks(genreId) {
-  let url = `${API_URL}/tracks`;
+export async function getTracks(genreId, search) {
+  const params = new URLSearchParams();
   if (genreId) {
-    url = `${url}?genre=${genreId}`;
+    params.append("genre", genreId);
   }
+  if (search) {
+    params.append("search", search);
+  }
+  const url = `${API_URL}/tracks?${params}`;
   const response = await fetch(url);
   const result = await response.json();
   if (!response.ok) {

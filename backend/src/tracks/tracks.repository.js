@@ -19,7 +19,7 @@ WHERE t.public = true
 
   if (search) {
     values.push(`%${search}%`);
-    sql += ` AND t.title ILIKE $${values.length}`;
+    sql += ` AND (t.title ILIKE $${values.length} OR u.display_name ILIKE $${values.length})`;
   }
 
   sql += ` ORDER BY r.release_date DESC NULLS LAST`;
