@@ -14,10 +14,10 @@ export default function NummerRaekke({ track, index }) {
       </div>
       <span className="w-6 font-mono text-xs text-graa">{String(index + 1).padStart(2, "0")}</span>
       <div className="flex-1 min-w-0">
-        <Link to={`/release/${track.release_id}`} className="truncate text-md font-medium block hover:underline" onClick={(e) => e.stopPropagation()}>
+        <Link to={`/release/${track.release_id}`} className="block truncate text-[15px] font-medium hover:underline" onClick={(e) => e.stopPropagation()}>
           {track.title}
         </Link>
-        <Link to={`/profil/${track.artist_id}`} className="truncate text-[13px] text-graa transition-colors duration-300 hover:text-white" onClick={(e) => e.stopPropagation()}>
+        <Link to={`/profil/${track.artist_id}`} className="block truncate text-[13px] text-graa transition-colors duration-300 hover:text-white" onClick={(e) => e.stopPropagation()}>
           {track.artist}
         </Link>
       </div>
