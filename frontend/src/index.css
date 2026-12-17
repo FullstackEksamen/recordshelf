@@ -34,3 +34,45 @@
     font-size: var(--text-broedtekst);
   }
 }
+
+@layer components {
+  #auth {
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 300ms ease-out,
+      translate 300ms ease-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  #auth[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    #auth[open] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  #auth::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background-color 300ms ease-out,
+      backdrop-filter 300ms ease-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  #auth[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+  @starting-style {
+    #auth[open]::backdrop {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0);
+    }
+  }
+}
