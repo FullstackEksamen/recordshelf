@@ -10,7 +10,7 @@ export async function login(username, password) {
   if (!response.ok) {
     throw new Error(result.message, result.statusCode);
   }
-  return { message: result.message, accessToken: result.accessToken };
+  return { message: result.message, accesstoken: result.accesstoken };
 }
 
 // export async function logout() {

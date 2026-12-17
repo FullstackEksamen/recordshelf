@@ -8,7 +8,7 @@ const variants = {
 
 export default function Button({ label, type = "button", onClick, disabled = false, isDark = false, className = "" }) {
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className={`rounded-full h-[48px] px-6 uppercase cursor-pointer transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none ${isDark ? variants.dark : variants.light} ${className}`}>
+    <button type={type} onClick={onClick} disabled={disabled} className={`rounded-full h-12 px-6 uppercase cursor-pointer transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none ${isDark ? variants.dark : variants.light} ${className}`}>
       {label}
     </button>
   );
