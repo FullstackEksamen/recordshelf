@@ -2,7 +2,7 @@ export default function Input({ label, type = "text", name, id, isRequired = fal
   return (
     <div className="flex flex-col">
       <label className="mt-4 mb-2 pl-2 text-[10px] tracking-wider uppercase text-graa">{label}</label>
-      <input type={type} name={name} id={id} required={isRequired} value={value} onChange={onChange} className="bg-baggrund-lys-1 rounded-full h-12" />
+      <input type={type} name={name} id={id} required={isRequired} value={value} onChange={onChange} className="bg-baggrund-lys-1 rounded-full h-12 px-4" />
     </div>
   );
 }

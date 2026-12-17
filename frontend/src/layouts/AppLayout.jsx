@@ -1,7 +1,9 @@
 import { NavLink, Outlet, Link } from "react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getMe } from "../api/me.js";
 import Afspiller from "../components/Afspiller.jsx";
+import LoginForm from "../components/LoginForm.jsx";
+import RegisterForm from "../components/RegisterForm.jsx";
 
 const links = [
   { to: "/", label: "Udforsk" },
@@ -15,6 +17,8 @@ export default function AppLayout() {
   const [aktueltNummer, setAktueltNummer] = useState(null);
   const [token, setToken] = useState(null);
   const [bruger, setBruger] = useState(null);
+  const [authVisning, setAuthVisning] = useState("login");
+  const authRef = useRef(null);
 
   useEffect(() => {
     if (!token) return;
@@ -22,6 +26,16 @@ export default function AppLayout() {
       .then((data) => setBruger(data))
       .catch((err) => console.error(err));
   }, [token]);
+
+  function aabnLogin() {
+    authRef.current.showModal();
+  }
+
+  function klikUdenfor(event) {
+    if (event.target === event.currentTarget) {
+      authRef.current.close();
+    }
+  }
 
   return (
     <div className="flex flex-col md:flex-row">
@@ -43,6 +57,15 @@ export default function AppLayout() {
                 </NavLink>
               </li>
             ))}
+
+            {/* Log ind på mobil */}
+            {!bruger && (
+              <li className="md:hidden">
+                <button onClick={aabnLogin} className="flex h-10 cursor-pointer items-center rounded-2xl px-4 text-[15px] text-white hover:bg-white/10">
+                  Log ind
+                </button>
+              </li>
+            )}
           </ul>
         </div>
         <div className="hidden md:flex md:flex-col md:gap-2">
@@ -51,7 +74,7 @@ export default function AppLayout() {
             Opret nummer
           </Link>
 
-          <label className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</label>
+          <p className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</p>
 
           {bruger ? (
             <div className="flex h-12 items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5">
@@ -59,10 +82,10 @@ export default function AppLayout() {
               <span className="truncate font-medium text-[15px]">{bruger.display_name}</span>
             </div>
           ) : (
-            <Link to="/login" className="flex h-12 items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5 hover:bg-white/15">
+            <button onClick={aabnLogin} className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5 hover:bg-white/15">
               <div className="size-8 shrink-0 rounded-full bg-white/20" />
               <span className="font-medium text-[15px]">Log ind</span>
-            </Link>
+            </button>
           )}
         </div>
       </nav>
@@ -70,6 +93,10 @@ export default function AppLayout() {
         <Outlet context={{ setAktueltNummer, setToken, bruger }} />
         {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} token={token} bruger={bruger} />}
       </main>
+
+      <dialog id="auth" ref={authRef} onClick={klikUdenfor} className="m-auto w-[calc(100%-2rem)] max-w-140 rounded-[54px] border border-white/10 bg-baggrund p-0 text-white md:rounded-[70px]">
+        <div className="p-8 md:p-12">{authVisning === "login" ? <LoginForm onSkift={() => setAuthVisning("register")} /> : <RegisterForm onSkift={() => setAuthVisning("login")} />}</div>
+      </dialog>
     </div>
   );
 }
