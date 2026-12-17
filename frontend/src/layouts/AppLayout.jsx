@@ -51,7 +51,7 @@ export default function AppLayout() {
             Opret nummer
           </Link>
 
-          <p className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</p>
+          <label className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</label>
 
           {bruger ? (
             <div className="flex h-12 items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5">

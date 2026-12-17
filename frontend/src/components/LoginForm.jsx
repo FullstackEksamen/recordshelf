@@ -1,23 +1,23 @@
 import Input from "./Input.jsx";
 import Button from "./Button.jsx";
-import { Link } from "react-router";
 
-export default function LoginForm() {
+export default function LoginForm({ onSkift }) {
   return (
-    <>
-      <form className="flex flex-col gap-10">
-        <h1>Login</h1>
-        <div className="flex flex-col gap-5">
-          <Input label="Username" type="text" name="username" id="username" isRequired />
-          <Input label="Password" type="password" name="password" id="password" isRequired />
-        </div>
-        <div className="flex gap-2">
-          <Button type="submit" label="Login" />
-          <Link to={`/register`} className="rounded-full h-12 px-6 uppercase cursor-pointer transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none bg-(--btn-color-dark) text-(--btn-color-light) hover:bg-(--btn-color-light) hover:text-(--btn-color-dark) content-center">
-            Register
-          </Link>
-        </div>
-      </form>
-    </>
+    <form className="flex flex-col gap-10">
+      <div className="flex flex-col gap-3">
+        <h2>Velkommen tilbage</h2>
+        <p className="text-sm text-graa">Log ind for at like numre, følge andre og lave playlister.</p>
+      </div>
+
+      <div className="flex flex-col gap-6">
+        <Input label="Brugernavn" type="text" name="username" id="username" isRequired />
+        <Input label="Adgangskode" type="password" name="password" id="password" isRequired />
+      </div>
+
+      <div className="flex gap-2">
+        <Button type="submit" label="Log ind" />
+        <Button isDark label="Opret konto" onClick={onSkift} />
+      </div>
+    </form>
   );
 }
