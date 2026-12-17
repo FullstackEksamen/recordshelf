@@ -70,11 +70,9 @@ export default function Udforsk() {
           <div className="pointer-events-none absolute inset-x-0 top-full h-2 bg-linear-to-b from-black/10 to-transparent"></div>
         </div>
       </div>
-      {loading && <p>Henter numre…</p>}
-      {!loading && tracks.length === 0 && <p>Ingen numre i denne genre</p>}
 
       {/* numre liste */}
-      <Liste>
+      <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre fundet">
         {tracks.map((track, index) => (
           <NummerRaekke track={track} index={index} key={track.id} />
         ))}
