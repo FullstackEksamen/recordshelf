@@ -1,11 +1,14 @@
 import { useEffect, useState, useRef } from "react";
 import { Search, ChevronDown } from "lucide-react";
+
 import { getGenres } from "../api/genres.js";
 import { getTracks } from "../api/tracks.js";
 
 import Pill from "../components/Pill.jsx";
 import NummerRaekke from "../components/NummerRaekke.jsx";
 import Liste from "../components/Liste.jsx";
+import SektionsHeader from "../components/SektionsHeader.jsx";
+import NyeReleases from "../components/NyeReleases.jsx";
 
 export default function Udforsk() {
   const [genres, setGenres] = useState([]);
@@ -52,7 +55,7 @@ export default function Udforsk() {
 
   return (
     <div className="px-4 pt-6 md:px-14 md:pt-12">
-      <div className="sticky top-0 z-10 -mx-4 px-4 md:-mx-14 md:px-14 -mt-6 pt-6 md:-mt-12 md:pt-12 bg-baggrund">
+      <div className="sticky top-0 z-10 -mx-4 px-4 md:-mx-14 md:px-14 -mt-6 pt-6 pb-4 md:-mt-12 md:pt-12 bg-baggrund">
         <h1 className="my-2">Udforsk</h1>
         {error && <p>{error.message}</p>}
 
@@ -89,13 +92,7 @@ export default function Udforsk() {
               <ul className="grid grid-cols-2 gap-1 md:grid-cols-3">
                 {genres.slice(5).map((genre) => (
                   <li key={genre.id}>
-                    <button
-                      onClick={() => {
-                        vaelgGenre(genre.id);
-                        setPanelAaben(false);
-                      }}
-                      className={`flex w-full cursor-pointer items-center justify-between rounded-full px-3 py-2 text-sm transition-colors duration-300 ${selectedGenre === genre.id ? "bg-white text-baggrund" : "hover:bg-white/10"}`}
-                    >
+                    <button onClick={() => vaelgGenre(genre.id)} className={`flex w-full cursor-pointer items-center justify-between rounded-full px-3 py-2 text-sm transition-colors duration-300 ${selectedGenre === genre.id ? "bg-white text-baggrund" : "hover:bg-white/10"}`}>
                       <span>{genre.name}</span>
                       <span className="font-mono text-[11px] text-graa">{genre.track_count}</span>
                     </button>
@@ -105,14 +102,13 @@ export default function Udforsk() {
             </div>
           </div>
         </div>
-
-        {/* numre header */}
-        <div className="mt-8 mb-4 relative flex items-center justify-between border-b border-white/10 pb-3">
-          <h2 className="font-mono text-[11px] font-medium uppercase tracking-widest">Populære numre {valgtGenre && `· ${valgtGenre.name}`}</h2>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-graa">se alle</span>
-          <div className="pointer-events-none absolute inset-x-0 top-full h-2 bg-linear-to-b from-black/10 to-transparent"></div>
+        <div className="pointer-events-none absolute inset-x-4 top-full h-6 overflow-hidden md:inset-x-14">
+          <div className="h-12 rounded-t-xl shadow-[0_0_0_100px_var(--color-baggrund)]"></div>
         </div>
       </div>
+      <NyeReleases />
+
+      <SektionsHeader sektiontitel={`Populære numre ${valgtGenre ? `· ${valgtGenre.name}` : ""}`} />
 
       {/* numre liste */}
       <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre fundet">
