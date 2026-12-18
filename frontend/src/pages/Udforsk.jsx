@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, ChevronDown } from "lucide-react";
 import { getGenres } from "../api/genres.js";
 import { getTracks } from "../api/tracks.js";
 
@@ -14,6 +14,7 @@ export default function Udforsk() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [soegning, setSoegning] = useState("");
+  const [panelAaben, setPanelAaben] = useState(false);
 
   function vaelgGenre(id) {
     if (id === selectedGenre) return;
@@ -51,16 +52,47 @@ export default function Udforsk() {
           </div>
 
           {/* genre pills */}
-          <ul className="flex gap-1 rounded-full bg-white/5 p-1 w-fit overflow-x-auto overflow-y-hidden max-w-full scrollbar-none">
-            <li className="shrink-0">
-              <Pill label="Alle" active={selectedGenre === null} onClick={() => vaelgGenre(null)} />
-            </li>
-            {genres.slice(0, 5).map((genre) => (
-              <li key={genre.id} className="shrink-0">
-                <Pill label={genre.name} active={selectedGenre === genre.id} onClick={() => vaelgGenre(genre.id)} />
+          <div className="relative">
+            <ul className="flex gap-1 rounded-full bg-white/5 p-1 w-fit overflow-x-auto overflow-y-hidden max-w-full scrollbar-none">
+              <li className="shrink-0">
+                <Pill label="Alle" active={selectedGenre === null} onClick={() => vaelgGenre(null)} />
               </li>
-            ))}
-          </ul>
+              {genres.slice(0, 5).map((genre) => (
+                <li key={genre.id} className="shrink-0">
+                  <Pill label={genre.name} active={selectedGenre === genre.id} onClick={() => vaelgGenre(genre.id)} />
+                </li>
+              ))}
+
+              <li className="shrink-0">
+                <button onClick={() => setPanelAaben(!panelAaben)} className={`flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${panelAaben ? "bg-white text-baggrund" : "bg-white/10 hover:bg-white/15"}`}>
+                  <span className="text-sm">+{genres.length - 5} Genrer</span>
+                  <ChevronDown className={`size-4 transition-transform duration-300 text-graa ${panelAaben ? "rotate-180" : ""}`} />
+                </button>
+              </li>
+            </ul>
+
+            {panelAaben && (
+              <div className="absolute right-0 top-full z-20 mt-2 w-full md:w-105 rounded-3xl border border-white/10 bg-baggrund-lys-1 p-2">
+                <p className="px-3 pt-2 pb-3 font-mono text-[11px] uppercase tracking-widest text-graa">Flere genrer</p>
+                <ul className="grid grid-cols-2 gap-1 md:grid-cols-3">
+                  {genres.slice(5).map((genre) => (
+                    <li key={genre.id}>
+                      <button
+                        onClick={() => {
+                          vaelgGenre(genre.id);
+                          setPanelAaben(false);
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-full px-3 py-2 text-sm transition-colors duration-300 ${selectedGenre === genre.id ? "bg-white text-baggrund" : "hover:bg-white/10"}`}
+                      >
+                        <span>{genre.name}</span>
+                        <span className="font-mono text-[11px] text-graa">{genre.track_count}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* numre header */}
