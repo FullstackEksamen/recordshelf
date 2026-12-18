@@ -17,11 +17,11 @@ export default function Udforsk() {
   const [panelAaben, setPanelAaben] = useState(false);
 
   function vaelgGenre(id) {
+    setPanelAaben(false);
     if (id === selectedGenre) return;
     setSelectedGenre(id);
     setLoading(true);
     setError(null);
-    setPanelAaben(false);
   }
 
   const valgtGenre = genres.find((genre) => genre.id === selectedGenre);
@@ -35,6 +35,7 @@ export default function Udforsk() {
   }, []);
 
   useEffect(() => {
+    if (!panelAaben) return;
     function klikUdenfor(e) {
       if (!genreRef.current.contains(e.target)) setPanelAaben(false);
     }
