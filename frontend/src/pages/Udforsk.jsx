@@ -30,6 +30,8 @@ export default function Udforsk() {
   const valgtGenre = genres.find((genre) => genre.id === selectedGenre);
   const panelGenreValgt = genres.slice(5).find((genre) => genre.id === selectedGenre);
   const genreRef = useRef(null);
+  const genreTekst = valgtGenre ? `· ${valgtGenre.name}` : "";
+  const titel = soegning.trim() ? `Resultater for '${soegning.trim()}' ${genreTekst}` : valgtGenre ? `Populære numre ${genreTekst}` : "Populære numre";
 
   useEffect(() => {
     getGenres()
@@ -106,9 +108,10 @@ export default function Udforsk() {
           <div className="h-12 rounded-t-xl shadow-[0_0_0_100px_var(--color-baggrund)]"></div>
         </div>
       </div>
-      <NyeReleases />
 
-      <SektionsHeader sektiontitel={`Populære numre ${valgtGenre ? `· ${valgtGenre.name}` : ""}`} />
+      {!soegning.trim() && <NyeReleases />}
+
+      <SektionsHeader sektiontitel={titel} />
 
       {/* numre liste */}
       <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre fundet">
