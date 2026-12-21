@@ -1,9 +1,10 @@
 import { NavLink, Outlet, Link } from "react-router";
-import { useState, useEffect, useRef } from "react";
-import { getMe } from "../api/me.js";
+import { useState, useRef } from "react";
+import { useAuth } from "../hooks/useAuth.js";
 import Afspiller from "../components/Afspiller.jsx";
 import LoginForm from "../components/LoginForm.jsx";
 import RegisterForm from "../components/RegisterForm.jsx";
+import { ChevronDown } from "lucide-react";
 
 const links = [
   { to: "/", label: "Udforsk" },
@@ -15,17 +16,10 @@ const links = [
 
 export default function AppLayout() {
   const [aktueltNummer, setAktueltNummer] = useState(null);
-  const [token, setToken] = useState(null);
-  const [bruger, setBruger] = useState(null);
   const [authVisning, setAuthVisning] = useState("login");
+  const [aabenMenu, setAabenMenu] = useState(false);
   const authRef = useRef(null);
-
-  // useEffect(() => {
-  //   if (!token) return;
-  //   getMe(token)
-  //     .then((data) => setBruger(data))
-  //     .catch((err) => console.error(err));
-  // }, [token]);
+  const { user: bruger, signOut } = useAuth();
 
   function aabnLogin() {
     authRef.current.showModal();
@@ -77,9 +71,31 @@ export default function AppLayout() {
           <p className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</p>
 
           {bruger ? (
-            <div className="flex h-12 items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5">
-              <div className="size-8 shrink-0 rounded-full bg-accent" />
-              <span className="truncate font-medium text-[15px]">{bruger.display_name}</span>
+            <div>
+              <button onClick={() => setAabenMenu((aaben) => !aaben)} aria-expanded={aabenMenu} aria-controls="profil-menu" className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5 hover:bg-white/15">
+                <div className="size-8 shrink-0 rounded-full bg-accent" />
+                <span className="truncate font-medium text-[15px]">{bruger.display_name}</span>
+                <ChevronDown className={`ml-auto transition-transform duration-300 motion-reduce:transition-none ${aabenMenu ? "rotate-180" : ""}`} />
+              </button>
+
+              <div id="profil-menu" inert={!aabenMenu} className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${aabenMenu ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="mt-2 flex flex-col gap-1 rounded-3xl bg-white/10">
+                    <Link to="/profil" onClick={() => setAabenMenu(false)} className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-t-3xl pl-4 hover:bg-white/15">
+                      <span className="truncate font-medium text-[15px]">Vis profil</span>
+                    </Link>
+                    <button
+                      onClick={() => {
+                        setAabenMenu(false);
+                        signOut();
+                      }}
+                      className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-b-3xl pl-4 hover:bg-white/15"
+                    >
+                      <span className="truncate font-medium text-[15px]">Log ud</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           ) : (
             <button onClick={aabnLogin} className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5 hover:bg-white/15">
@@ -90,12 +106,12 @@ export default function AppLayout() {
         </div>
       </nav>
       <main className="flex-1 pb-40 md:pb-24">
-        <Outlet context={{ setAktueltNummer, setToken, bruger }} />
-        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} token={token} bruger={bruger} />}
+        <Outlet context={{ setAktueltNummer }} />
+        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} bruger={bruger} />}
       </main>
 
       <dialog id="auth" ref={authRef} onClick={klikUdenfor} className="m-auto w-[calc(100%-2rem)] max-w-140 rounded-[54px] border border-white/10 bg-baggrund p-0 text-white md:rounded-[70px]">
-        <div className="p-8 md:p-12">{authVisning === "login" ? <LoginForm onSkift={() => setAuthVisning("register")} /> : <RegisterForm onSkift={() => setAuthVisning("login")} />}</div>
+        <div className="p-8 md:p-12">{authVisning === "login" ? <LoginForm onSkift={() => setAuthVisning("register")} onSuccess={() => authRef.current.close()} /> : <RegisterForm onSkift={() => setAuthVisning("login")} />}</div>
       </dialog>
     </div>
   );

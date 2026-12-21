@@ -1,3 +1,5 @@
+import { apiFetch } from "./fetch";
+
 const API_URL = "/api";
 
 export async function getTracks(genreId, search) {
@@ -43,10 +45,10 @@ export async function createPlay(trackId, userId, msPlayed) {
   return result;
 }
 
-export async function likeTrack(trackId, token) {
-  const response = await fetch(`${API_URL}/me/likes/tracks/${trackId}`, {
+export async function likeTrack(trackId) {
+  const response = await apiFetch(`${API_URL}/me/likes/tracks/${trackId}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    headers: { "Content-Type": "application/json" },
   });
   const result = await response.json();
   if (!response.ok) {

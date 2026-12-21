@@ -29,6 +29,7 @@ export async function loginUser(loginData) {
 }
 
 export async function logoutUser(refreshToken) {
+  if (!refreshToken) return;
   const tokenHash = createHash("sha256").update(refreshToken).digest("hex");
   const result = await authRepository.getRefresh(tokenHash);
 

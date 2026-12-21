@@ -1,17 +1,19 @@
 import { useState, useEffect } from "react";
-import { useOutletContext } from "react-router";
 import { getUserPlays } from "../api/users.js";
 import Liste from "../components/Liste.jsx";
 import NummerRaekke from "../components/NummerRaekke.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function Historik() {
-  const { bruger } = useOutletContext();
+  const { user: bruger } = useAuth();
   const [plays, setPlays] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!bruger) return;
+    if (loading === false) setLoading(true);
+    setPlays([]);
     getUserPlays(bruger.id)
       .then((data) => setPlays(data))
       .catch((err) => setError(err))

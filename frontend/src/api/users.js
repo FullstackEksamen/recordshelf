@@ -1,5 +1,3 @@
-import { apiFetch } from "./fetch";
-
 const API_URL = "/api";
 
 export async function getUser(id) {
