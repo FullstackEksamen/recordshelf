@@ -89,7 +89,7 @@ export default function AppLayout() {
           )}
         </div>
       </nav>
-      <main className="flex-1 pb-40 md:pb-24">
+      <main className="min-w-0 flex-1 pb-40 md:pb-24">
         <Outlet context={{ setAktueltNummer, setToken, bruger }} />
         {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} token={token} bruger={bruger} />}
       </main>
