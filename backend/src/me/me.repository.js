@@ -63,7 +63,7 @@ export async function getMePlays(id, { limit, offset, sort, search, order }) {
         ORDER BY ${column} ${checkedOrder} NULLS LAST, t.id ${checkedOrder}
         LIMIT $2 OFFSET $3
         `,
-    [id],
+    [id, limit, offset, search],
   );
   return result.rows;
 }
