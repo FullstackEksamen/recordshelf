@@ -3,23 +3,29 @@ import Button from "./Button.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useState } from "react";
 
-export default function LoginForm({ onSkift }) {
+export default function LoginForm({ onSkift, onSuccess }) {
   const { signIn } = useAuth();
   const [error, setError] = useState();
+  const [pending, setPending] = useState(false);
   return (
-    <form className="flex flex-col gap-10"
-          onSubmit={async (e) => {
-          e.preventDefault();
-          const formData = new FormData(e.target);
-          const username = formData.get("username");
-          const password = formData.get("password");
-          try {
-            await signIn(username, password);
-          } catch (err) {
-            setError(err.message);
-            console.log(err);
-          }
-        }}>
+    <form
+      className="flex flex-col gap-10"
+      onSubmit={async (e) => {
+        setPending(true);
+        setError(null);
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const username = formData.get("username");
+        const password = formData.get("password");
+        try {
+          await signIn(username, password);
+          setPending(false);
+          onSuccess?.();
+        } catch (err) {
+          setError(err.message);
+        }
+      }}
+    >
       <div className="flex flex-col gap-3">
         <h2>Velkommen tilbage</h2>
         <p className="text-sm text-graa">Log ind for at like numre, følge andre og lave playlister.</p>
@@ -30,8 +36,10 @@ export default function LoginForm({ onSkift }) {
         <Input label="Adgangskode" type="password" name="password" id="password" isRequired />
       </div>
 
+      {error && <p className="text-sm text-red">{error}</p>}
+
       <div className="flex gap-2">
-        <Button type="submit" label="Log ind" />
+        <Button type="submit" disabled={pending ? true : false} label="Log ind" />
         <Button isDark label="Opret konto" onClick={onSkift} />
       </div>
     </form>

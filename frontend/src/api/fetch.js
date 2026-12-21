@@ -44,9 +44,7 @@ export async function apiFetch(url, options = {}, retried = false) {
 }
 
 export async function getMeFromToken() {
-  const response = await fetch(`${API_URL}/me`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
+  const response = await apiFetch(`${API_URL}/me`);
   const result = await response.json();
   if (!response.ok) {
     throw new Error(result.message);

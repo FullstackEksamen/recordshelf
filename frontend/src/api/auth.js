@@ -18,10 +18,12 @@ export async function login(username, password) {
 
 export async function logout() {
   try {
-    const response = await fetch(`${API_URL}/auth/logout`, {
+    await fetch(`${API_URL}/auth/logout`, {
       method: "POST",
       credentials: "include",
     });
+  } catch (err) {
+    console.error(err);
   } finally {
     setAccessToken(null);
   }

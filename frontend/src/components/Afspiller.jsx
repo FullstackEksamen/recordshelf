@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { createPlay, likeTrack } from "../api/tracks.js";
 import { formatTid } from "../utils/formatTid.js";
 
-export default function Afspiller({ track, token, bruger }) {
+export default function Afspiller({ track, bruger }) {
   const [spillet, setSpillet] = useState(false);
   const [liked, setLiked] = useState(false);
   const [error, setError] = useState(null);
@@ -15,7 +15,7 @@ export default function Afspiller({ track, token, bruger }) {
   }, [track.id, bruger?.id]);
 
   function handleLike() {
-    likeTrack(track.id, token)
+    likeTrack(track.id)
       .then(() => setLiked(true))
       .catch((err) => setError(err));
   }
@@ -43,7 +43,7 @@ export default function Afspiller({ track, token, bruger }) {
           {error.message}
         </p>
       )}
-      <button className="size-9 grid place-items-center rounded-full hover:bg-white/10" type="button" onClick={handleLike} disabled={!token || !spillet || liked}>
+      <button className="size-9 grid place-items-center rounded-full hover:bg-white/10" type="button" onClick={handleLike} disabled={!bruger || !spillet || liked}>
         {liked ? "♥" : "♡"}
       </button>
     </div>
