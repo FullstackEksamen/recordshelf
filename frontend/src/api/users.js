@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:3000/api";
+import { apiFetch } from "./fetch";
+
+const API_URL = "/api";
 
 export async function getUser(id) {
   const response = await fetch(`${API_URL}/users/${id}`);

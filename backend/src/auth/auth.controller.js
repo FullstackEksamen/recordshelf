@@ -6,7 +6,14 @@ import loginUserDto from "./dto/loginuser.dto.js";
 export async function registerUser(req, res) {
   const user = registerUserDto.parse(req.body);
   const result = await authServices.registerUser(user);
-  res.status(201).json(result);
+  res.cookie("refreshToken", result.refreshToken, {
+    httpOnly: true,
+    secure: true,
+    maxAge: 7 * 864e5,
+    path: "/api/auth",
+    sameSite: "lax",
+  });
+  res.status(201).json({ accessToken: result.accessToken, user: result.newUser });
 }
 
 export async function loginUser(req, res) {
@@ -17,11 +24,11 @@ export async function loginUser(req, res) {
       httpOnly: true,
       secure: true,
       maxAge: 7 * 864e5,
-      path: "/auth",
+      path: "/api/auth",
       sameSite: "lax",
     })
     .status(201)
-    .json({ message: result.message, accesstoken: result.accessToken });
+    .json({ message: result.message, accessToken: result.accessToken });
 }
 
 export async function logoutUser(req, res) {
@@ -41,5 +48,14 @@ export async function logoutUser(req, res) {
 export async function verifyRefresh(req, res) {
   const refreshToken = req.cookies.refreshToken;
   const result = await authServices.verifyRefresh(refreshToken);
-  res.status(201).json(result);
+  res
+    .cookie("refreshToken", result.refreshToken, {
+      httpOnly: true,
+      secure: true,
+      maxAge: 7 * 864e5,
+      path: "/api/auth",
+      sameSite: "lax",
+    })
+    .status(201)
+    .json({ accessToken: result.accessToken, userId: result.userId });
 }

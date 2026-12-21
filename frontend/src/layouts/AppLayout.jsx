@@ -16,12 +16,12 @@ export default function AppLayout() {
   const [token, setToken] = useState(null);
   const [bruger, setBruger] = useState(null);
 
-  useEffect(() => {
-    if (!token) return;
-    getMe(token)
-      .then((data) => setBruger(data))
-      .catch((err) => console.error(err));
-  }, [token]);
+  // useEffect(() => {
+  //   if (!token) return;
+  //   getMe(token)
+  //     .then((data) => setBruger(data))
+  //     .catch((err) => console.error(err));
+  // }, [token]);
 
   return (
     <div className="flex flex-col md:flex-row">
