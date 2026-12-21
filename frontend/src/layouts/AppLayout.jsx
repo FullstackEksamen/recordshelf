@@ -20,12 +20,12 @@ export default function AppLayout() {
   const [authVisning, setAuthVisning] = useState("login");
   const authRef = useRef(null);
 
-  useEffect(() => {
-    if (!token) return;
-    getMe(token)
-      .then((data) => setBruger(data))
-      .catch((err) => console.error(err));
-  }, [token]);
+  // useEffect(() => {
+  //   if (!token) return;
+  //   getMe(token)
+  //     .then((data) => setBruger(data))
+  //     .catch((err) => console.error(err));
+  // }, [token]);
 
   function aabnLogin() {
     authRef.current.showModal();

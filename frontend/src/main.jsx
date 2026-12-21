@@ -15,6 +15,7 @@ import Opret from "./pages/Opret.jsx";
 import Profil from "./pages/Profil.jsx";
 import Release from "./pages/Release.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { AuthProvider } from "./api/authProvider.jsx";
 
 const router = createBrowserRouter([
   {
@@ -37,6 +38,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );

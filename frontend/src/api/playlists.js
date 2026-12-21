@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api";
+const API_URL = "/api";
 
 export async function getPlaylist(id) {
   const response = await fetch(`${API_URL}/playlists/${id}`);

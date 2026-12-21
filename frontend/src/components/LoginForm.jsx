@@ -1,9 +1,25 @@
 import Input from "./Input.jsx";
 import Button from "./Button.jsx";
+import { useAuth } from "../hooks/useAuth.js";
+import { useState } from "react";
 
 export default function LoginForm({ onSkift }) {
+  const { signIn } = useAuth();
+  const [error, setError] = useState();
   return (
-    <form className="flex flex-col gap-10">
+    <form className="flex flex-col gap-10"
+          onSubmit={async (e) => {
+          e.preventDefault();
+          const formData = new FormData(e.target);
+          const username = formData.get("username");
+          const password = formData.get("password");
+          try {
+            await signIn(username, password);
+          } catch (err) {
+            setError(err.message);
+            console.log(err);
+          }
+        }}>
       <div className="flex flex-col gap-3">
         <h2>Velkommen tilbage</h2>
         <p className="text-sm text-graa">Log ind for at like numre, følge andre og lave playlister.</p>

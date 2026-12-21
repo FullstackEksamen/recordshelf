@@ -10,10 +10,10 @@ const secret = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET);
 
 export async function registerUser(user) {
   const passwordHash = await argon2.hash(user.password);
-  const result = await authRepository.registerUser(user.username, passwordHash, user.display_name, user.city, user.bio, user.birth_date);
-  const refreshToken = await issueRefresh(result.id);
-  const accessToken = await signAccess(result.id);
-  return { result, refreshToken, accessToken };
+  const newUser = await authRepository.registerUser(user.username, passwordHash, user.display_name, user.city, user.bio, user.birth_date);
+  const refreshToken = await issueRefresh(newUser.id);
+  const accessToken = await signAccess(newUser.id);
+  return { newUser, refreshToken, accessToken };
 }
 
 // Login
@@ -53,10 +53,10 @@ export async function verifyAccess(token) {
 }
 
 // Refresh Token Logic
-export function issueRefresh(userId, familyId = crypto.randomUUID()) {
+export async function issueRefresh(userId, familyId = crypto.randomUUID()) {
   const token = randomBytes(32).toString("hex");
   const tokenHash = createHash("sha256").update(token).digest("hex");
-  authRepository.issueRefresh(tokenHash, userId, familyId);
+  await authRepository.issueRefresh(tokenHash, userId, familyId);
   return token;
 }
 
@@ -85,5 +85,7 @@ export async function verifyRefresh(token) {
     throw new HttpError("Session expired, please login again", 401);
   }
 
-  return issueRefresh(result.user_id, result.family_id);
+  const accessToken = await signAccess(result.user_id);
+
+  return { refreshToken: await issueRefresh(result.user_id, result.family_id), accessToken: accessToken, userId: result.user_id };
 }
