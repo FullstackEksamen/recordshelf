@@ -1,0 +1,19 @@
+<svg width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_280_67)">
+<rect width="480" height="480" fill="#ECE4DC"/>
+<rect width="120" height="120" fill="#110F14"/>
+<rect y="240" width="120" height="120" fill="#110F14"/>
+<rect x="120" y="120" width="120" height="120" fill="#110F14"/>
+<rect x="120" y="360" width="120" height="120" fill="#110F14"/>
+<rect x="240" width="120" height="120" fill="#110F14"/>
+<rect x="240" y="240" width="120" height="120" fill="#110F14"/>
+<rect x="360" y="120" width="120" height="120" fill="#110F14"/>
+<rect x="360" y="360" width="120" height="120" fill="#110F14"/>
+<rect x="240" y="120" width="120" height="120" fill="#E43430"/>
+</g>
+<defs>
+<clipPath id="clip0_280_67">
+<rect width="480" height="480" fill="white"/>
+</clipPath>
+</defs>
+</svg>

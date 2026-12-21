@@ -11,6 +11,7 @@
   --btn-color-dark: #272727;
   --font-farve-tekst-daempet: #9a9a9a;
   --font-sans: "Poppins", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --text-overskrift: clamp(2rem, 4vw, 4rem);
   --text-underoverskrift: clamp(1.25rem, 2.5vw, 1.75rem);
   --text-broedtekst: clamp(1rem, 2.5vw, 1.25rem);
@@ -32,5 +33,62 @@
   }
   p {
     font-size: var(--text-broedtekst);
+  }
+}
+
+@layer components {
+  /* modal styling */
+  #auth {
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 300ms ease-out,
+      translate 300ms ease-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  #auth[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    #auth[open] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  #auth::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background-color 300ms ease-out,
+      backdrop-filter 300ms ease-out,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+  #auth[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+  @starting-style {
+    #auth[open]::backdrop {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0);
+    }
+  }
+
+  /* søgefelt styling */
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    background-color: var(--color-graa);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background-color 300ms ease-out;
+  }
+  input[type="search"]::-webkit-search-cancel-button:hover {
+    background-color: white;
   }
 }
