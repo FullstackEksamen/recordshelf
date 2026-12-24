@@ -42,18 +42,20 @@ export const getTrackById = async (id) => {
   return result.rows[0];
 };
 
-export const createTrack = async (track) => {
+export const createTrack = async (track, userId) => {
   const { title, genre_id, release_id, duration_sec, track_number, public: isPublic } = track;
   const result = await pool.query(
     `INSERT INTO tracks (title, genre_id, release_id, duration_sec, track_number, public)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        SELECT $1, $2, r.id, $4, $5, $6
+        FROM releases r
+        WHERE r.id = $3 AND r.user_id = $7
         RETURNING *`,
-    [title, genre_id, release_id, duration_sec, track_number, isPublic],
+    [title, genre_id, release_id, duration_sec, track_number, isPublic, userId],
   );
   return result.rows[0];
 };
 
-export const updateTrack = async (id, data) => {
+export const updateTrack = async (id, data, userId) => {
   const fields = [];
   const values = [];
 
@@ -63,18 +65,29 @@ export const updateTrack = async (id, data) => {
   }
 
   values.push(id);
+  values.push(userId);
   const sql = `
-    UPDATE tracks
+    UPDATE tracks t
     SET ${fields.join(", ")}, updated_at = NOW()
-    WHERE id = $${values.length}
-    RETURNING *
+    FROM releases r
+    WHERE t.id = $${values.length - 1}
+    AND r.id = t.release_id
+    AND r.user_id = $${values.length}
+    RETURNING t.*
   `;
 
   const result = await pool.query(sql, values);
   return result.rows[0];
 };
 
-export const deleteTrack = async (id) => {
-  const result = await pool.query(`DELETE FROM tracks WHERE id = $1 RETURNING *`, [id]);
+export const deleteTrack = async (id, userId) => {
+  const result = await pool.query(
+    `DELETE FROM tracks t
+    USING releases r
+    WHERE t.release_id = r.id
+    AND t.id = $1 AND r.user_id = $2
+    RETURNING t.*`,
+    [id, userId],
+  );
   return result.rows[0];
 };

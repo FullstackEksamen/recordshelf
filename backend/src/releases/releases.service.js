@@ -18,17 +18,17 @@ export const postRelease = async (data) => {
   return release;
 };
 
-export const patchRelease = async (data, id) => {
+export const patchRelease = async (data, id, userId) => {
   if (Object.keys(data).length === 0) {
     throw new HttpError("No data provided for update", 400);
   }
-  const release = await releasesRepository.patchRelease(data, id);
+  const release = await releasesRepository.patchRelease(data, id, userId);
   if (!release) throw new HttpError("Release not found", 404);
   return release;
 };
 
-export const deleteRelease = async (id) => {
-  const deleted = await releasesRepository.deleteRelease(id);
+export const deleteRelease = async (id, userId) => {
+  const deleted = await releasesRepository.deleteRelease(id, userId);
   if (!deleted) throw new HttpError("Release not found", 404);
   return { message: "Release deleted" };
 };

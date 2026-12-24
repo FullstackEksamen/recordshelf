@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { getUserLikes } from "../api/users.js";
+import { getMeLikes } from "../api/users.js";
 import Liste from "../components/Liste.jsx";
 import NummerRaekke from "../components/NummerRaekke.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 const BRUGER_ID = 1;
 
@@ -9,13 +10,17 @@ export default function Likes() {
   const [likes, setLikes] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { user: bruger } = useAuth();
 
   useEffect(() => {
-    getUserLikes(BRUGER_ID)
+    if (!bruger) return;
+    if (loading === false) setLoading(true);
+    setLikes([]);
+    getMeLikes()
       .then((data) => setLikes(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, []);
+  }, [bruger.id]);
 
   return (
     <div>

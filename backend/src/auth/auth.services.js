@@ -50,7 +50,7 @@ export async function verifyAccess(token) {
     issuer: "recordshelf-api",
     audience: "recordshelf-app",
   });
-  return { id: payload.sub };
+  return { id: Number(payload.sub) };
 }
 
 // Refresh Token Logic

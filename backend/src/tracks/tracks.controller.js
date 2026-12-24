@@ -19,7 +19,8 @@ export const getTrackById = async (req, res) => {
 
 export const createTrack = async (req, res) => {
   const track = createTrackDto.parse(req.body);
-  const createdTrack = await tracksService.createTrack(track);
+  const userId = req.user.id;
+  const createdTrack = await tracksService.createTrack(track, userId);
   res.status(201).json(createdTrack);
 };
 
@@ -27,13 +28,15 @@ export const updateTrack = async (req, res) => {
   const params = idParam.parse(req.params);
   const data = updateTrackDto.parse(req.body);
   const id = params.id;
-  const updatedTrack = await tracksService.updateTrack(id, data);
+  const userId = req.user.id;
+  const updatedTrack = await tracksService.updateTrack(id, data, userId);
   res.status(200).json(updatedTrack);
 };
 
 export const deleteTrack = async (req, res) => {
   const params = idParam.parse(req.params);
   const id = params.id;
-  await tracksService.deleteTrack(id);
+  const userId = req.user.id;
+  await tracksService.deleteTrack(id, userId);
   res.status(204).send();
 };

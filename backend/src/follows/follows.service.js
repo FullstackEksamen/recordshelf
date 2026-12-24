@@ -35,12 +35,3 @@ export const getFollowing = async (userId) => {
   const following = await followsRepository.getFollowing(userId);
   return following;
 };
-
-export const getFeed = async (userId) => {
-  const user = await usersRepository.getUserById(userId);
-  if (!user) {
-    throw new HttpError("User not found", 404);
-  }
-  const feed = await followsRepository.getFeed(userId);
-  return feed;
-};

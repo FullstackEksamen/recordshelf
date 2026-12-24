@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getUserPlays } from "../api/users.js";
+import { getMePlays } from "../api/users.js";
 import Liste from "../components/Liste.jsx";
 import NummerRaekke from "../components/NummerRaekke.jsx";
 import { useAuth } from "../hooks/useAuth.js";
@@ -14,7 +14,7 @@ export default function Historik() {
     if (!bruger) return;
     if (loading === false) setLoading(true);
     setPlays([]);
-    getUserPlays(bruger.id)
+    getMePlays(bruger.id)
       .then((data) => setPlays(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));

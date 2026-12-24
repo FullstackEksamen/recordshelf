@@ -3,8 +3,7 @@ import { getGenres } from "../api/genres.js";
 import { getUserReleases } from "../api/users.js";
 import { useNavigate } from "react-router";
 import { createTrack } from "../api/tracks.js";
-
-const BRUGER_ID = 2;
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function Opret() {
   const [title, setTitle] = useState("");
@@ -15,6 +14,11 @@ export default function Opret() {
   const [releases, setReleases] = useState([]);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) return;
+  }, [user?.id]);
 
   function handleSubmit(e) {
     e.preventDefault(); // stop browseren i at genindlæse siden
@@ -31,7 +35,7 @@ export default function Opret() {
 
   useEffect(() => {
     getGenres().then((data) => setGenres(data));
-    getUserReleases(BRUGER_ID).then((data) => setReleases(data));
+    getUserReleases(user.id).then((data) => setReleases(data));
   }, []);
 
   return (

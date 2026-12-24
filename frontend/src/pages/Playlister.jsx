@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 import { useState, useEffect } from "react";
-import { getUserPlaylists } from "../api/users.js";
+import { getMePlaylists } from "../api/users.js";
 import Liste from "../components/Liste.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 const BRUGER_ID = 1;
 
@@ -9,13 +10,17 @@ export default function Playlister() {
   const [playlists, setPlaylists] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { user: bruger } = useAuth();
 
   useEffect(() => {
-    getUserPlaylists(BRUGER_ID)
+    if (!bruger) return;
+    if (loading === false) setLoading(true);
+    setPlaylists([]);
+    getMePlaylists()
       .then((data) => setPlaylists(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, []);
+  }, [[bruger?.id]]);
 
   return (
     <div>
