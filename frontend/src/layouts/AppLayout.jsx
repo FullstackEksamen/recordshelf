@@ -11,7 +11,7 @@ const links = [
   { to: "/feed", label: "Feed" },
   { to: "/likes", label: "Likes" },
   { to: "/historik", label: "Historik" },
-  { to: "/playlister", label: "Playlister" },
+  { to: `/playlister`, label: "Playlister" },
 ];
 
 export default function AppLayout() {

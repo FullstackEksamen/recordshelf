@@ -49,3 +49,28 @@ export const deleteMeLike = async (trackId, userId) => {
   }
   return deletedLike;
 };
+
+export const getMeFeed = async (userId) => {
+  const me = await meRepository.getMe(userId);
+  if (!me) {
+    throw new HttpError("User not found", 404);
+  }
+  const feed = await meRepository.getMeFeed(userId);
+  return feed;
+};
+
+export const createFollow = async (followerId, followedId) => {
+  if (followerId === followedId) {
+    throw new HttpError("You cannot follow yourself", 400);
+  } // Virker her pga. zod har gjort begge til tal med coerce
+  const createdFollow = await meRepository.createFollow(followerId, followedId);
+  return createdFollow;
+};
+
+export const deleteFollow = async (followerId, followedId) => {
+  const deletedFollow = await followsRepository.deleteFollow(followerId, followedId);
+  if (!deletedFollow) {
+    throw new HttpError("You are not following this user", 404);
+  }
+  return deletedFollow;
+};

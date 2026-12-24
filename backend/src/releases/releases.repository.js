@@ -39,32 +39,32 @@ export const getReleaseById = async (id) => {
 export const postRelease = async (data) => {
   const result = await pool.query(
     `
-        INSERT INTO releases VALUES (default, $1, $2, $3, $4, $5, default) RETURNING *
+        INSERT INTO releases (user_id, title, type, release_date, cover_url) VALUES ($1, $2, $3, $4, $5) RETURNING *
         `,
     [data.user_id, data.title, data.type, data.release_date ?? null, data.cover_url ?? null],
   );
   return result.rows[0];
 };
 
-export const patchRelease = async (data, id) => {
+export const patchRelease = async (data, id, userId) => {
   const result = await pool.query(
     `
         UPDATE releases 
         SET title = coalesce($1, title), type = coalesce($2, type), release_date = coalesce($3, release_date), cover_url = coalesce($4, cover_url), updated_at = NOW()
-        WHERE id = $5 
+        WHERE id = $5 AND user_id = $6 
         RETURNING *
         `,
-    [data.title, data.type, data.release_date ?? null, data.cover_url ?? null, id],
+    [data.title, data.type, data.release_date ?? null, data.cover_url ?? null, id, userId],
   );
   return result.rows[0];
 };
 
-export const deleteRelease = async (id) => {
+export const deleteRelease = async (id, userId) => {
   const result = await pool.query(
     `
-        DELETE FROM releases WHERE id = $1
+        DELETE FROM releases WHERE id = $1 AND user_id = $2
         `,
-    [id],
+    [id, userId],
   );
   return result.rowCount > 0;
 };

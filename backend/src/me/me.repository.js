@@ -35,7 +35,7 @@ export async function getMeLikes(id, { limit, offset, sort, search, order }) {
   const checkedOrder = order === "asc" ? "ASC" : "DESC";
   const result = await pool.query(
     `
-        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id AS track_id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, l.created_at AS liked_at, r.id AS release_id, r.title AS release_title, g.name AS genre FROM likes l
+        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, l.created_at AS liked_at, r.id AS release_id, r.title AS release_title, g.name AS genre, p.id AS play_id FROM likes l
         JOIN tracks t ON t.id = l.track_id
         JOIN genres g ON g.id = t.genre_id
         JOIN releases r ON r.id = t.release_id
@@ -54,7 +54,7 @@ export async function getMePlays(id, { limit, offset, sort, search, order }) {
   const checkedOrder = order === "asc" ? "ASC" : "DESC";
   const result = await pool.query(
     `
-        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id AS track_id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, p.played_at AS played_at, r.id AS release_id, r.title AS release_title, g.name AS genre FROM plays p
+        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title, t.duration_sec, t.created_at AS track_created_at, p.played_at AS played_at, r.id AS release_id, r.title AS release_title, g.name AS genre, p.id AS play_id FROM plays p
         JOIN tracks t ON t.id = p.track_id
         JOIN genres g ON g.id = t.genre_id
         JOIN releases r ON r.id = t.release_id
@@ -86,5 +86,34 @@ export const createMeLike = async (trackId, userId) => {
 
 export const deleteMeLike = async (trackId, userId) => {
   const result = await pool.query(`DELETE FROM likes WHERE track_id = $1 AND user_id = $2 RETURNING *`, [trackId, userId]);
+  return result.rows[0];
+};
+
+export const getMeFeed = async (userId) => {
+  const result = await pool.query(
+    `
+      SELECT t.id, t.title, u.display_name AS artist, r.user_id AS artist_id,
+      t.duration_sec, t.release_id, g.name AS genre, t.created_at
+      FROM follows f
+      JOIN releases r ON r.user_id = f.followed_id
+      JOIN tracks t ON t.release_id = r.id
+      JOIN genres g ON g.id = t.genre_id
+      JOIN users u ON u.id = r.user_id
+      WHERE f.follower_id = $1 AND t.public = true
+      ORDER BY t.created_at DESC
+      LIMIT 20
+    `,
+    [userId],
+  );
+  return result.rows;
+};
+
+export const createFollow = async (followerId, followedId) => {
+  const result = await pool.query(`INSERT INTO follows (follower_id, followed_id) VALUES ($1, $2) RETURNING *`, [followerId, followedId]);
+  return result.rows[0];
+};
+
+export const deleteFollow = async (followerId, followedId) => {
+  const result = await pool.query(`DELETE FROM follows WHERE follower_id = $1 AND followed_id = $2 RETURNING *`, [followerId, followedId]);
   return result.rows[0];
 };

@@ -9,7 +9,7 @@ export default function Afspiller({ track, bruger }) {
 
   useEffect(() => {
     if (!bruger) return;
-    createPlay(track.id, Number(bruger.id), track.duration_sec * 1000)
+    createPlay(track.id, track.duration_sec * 1000)
       .then(() => setSpillet(true))
       .catch((err) => setError(err));
   }, [track.id, bruger?.id]);

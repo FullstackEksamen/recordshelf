@@ -42,7 +42,7 @@ export const getPlaylistTracks = async (playlistId) => {
   return result.rows;
 };
 
-export const updatePlaylist = async (id, data) => {
+export const updatePlaylist = async (id, data, userId) => {
   const fields = [];
   const values = [];
 
@@ -52,10 +52,11 @@ export const updatePlaylist = async (id, data) => {
   }
 
   values.push(id);
+  values.push(userId);
   const sql = `
         UPDATE playlists
         SET ${fields.join(", ")}, updated_at = NOW()
-        WHERE id = $${values.length}
+        WHERE id = $${values.length - 1} AND user_id = $${values.length}
         RETURNING *
     `;
 
@@ -63,33 +64,35 @@ export const updatePlaylist = async (id, data) => {
   return result.rows[0];
 };
 
-export const deletePlaylist = async (id) => {
-  const result = await pool.query(`DELETE FROM playlists WHERE id = $1 RETURNING *`, [id]);
+export const deletePlaylist = async (id, userId) => {
+  const result = await pool.query(`DELETE FROM playlists WHERE id = $1 AND user_id = $2 RETURNING *`, [id, userId]);
   return result.rows[0];
 };
 
-export const addTrackToPlaylist = async (playlistId, trackId) => {
+export const addTrackToPlaylist = async (playlistId, trackId, userId) => {
   const result = await pool.query(
     `
             INSERT INTO playlist_tracks (playlist_id, track_id, position)
-            SELECT $1, $2::bigint, COALESCE(MAX(position), 0) + 1
-            FROM playlist_tracks
-            WHERE playlist_id = $1
+            SELECT p.id, $2::bigint, COALESCE((SELECT MAX(position) FROM playlist_tracks WHERE playlist_id = p.id), 0) + 1
+            FROM playlists p
+            WHERE p.id = $1 AND user_id = $3
             RETURNING *
         `,
-    [playlistId, trackId],
+    [playlistId, trackId, userId],
   );
   return result.rows[0];
 };
 
-export const removeTrackFromPlaylist = async (playlistId, trackId) => {
+export const removeTrackFromPlaylist = async (playlistId, trackId, userId) => {
   const result = await pool.query(
     `
-            DELETE FROM playlist_tracks
-            WHERE playlist_id = $1 AND track_id = $2
-            RETURNING *
+            DELETE FROM playlist_tracks pt
+            USING playlists p 
+            WHERE p.id = pt.playlist_id 
+            AND pt.playlist_id = $1 AND pt.track_id = $2 AND p.user_id = $3
+            RETURNING pt.*
         `,
-    [playlistId, trackId],
+    [playlistId, trackId, userId],
   );
   return result.rows[0];
 };

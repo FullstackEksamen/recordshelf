@@ -51,3 +51,25 @@ export const deleteMeLike = async (req, res) => {
   await meService.deleteMeLike(id, userId);
   res.status(204).send();
 };
+
+export const getMeFeed = async (req, res) => {
+  const userId = req.user.id;
+  const feed = await meService.getMeFeed(userId);
+  res.status(200).json(feed);
+};
+
+export const createFollow = async (req, res) => {
+  const followerId = req.user.id;
+  const params = idParam.parse(req.params);
+  const followedId = params.id;
+  const createdFollow = await meService.createFollow(followerId, followedId);
+  res.status(201).json(createdFollow);
+};
+
+export const deleteFollow = async (req, res) => {
+  const followerId = req.user.id;
+  const params = idParam.parse(req.params);
+  const followedId = params.id;
+  await followsService.deleteFollow(followerId, followedId);
+  res.status(204).send();
+};

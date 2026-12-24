@@ -6,7 +6,7 @@ export const createPlay = async (req, res) => {
   const play = playDto.parse(req.body);
   const params = idParam.parse(req.params);
   const trackId = params.id;
-  const userId = play.user_id;
+  const userId = req.user.id;
   const msPlayed = play.ms_played;
   const createdPlay = await playsService.createPlay(userId, trackId, msPlayed);
   res.status(201).json(createdPlay);

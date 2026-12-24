@@ -19,10 +19,11 @@ export default function LoginForm({ onSkift, onSuccess }) {
         const password = formData.get("password");
         try {
           await signIn(username, password);
-          setPending(false);
           onSuccess?.();
         } catch (err) {
           setError(err.message);
+        } finally {
+          setPending(false);
         }
       }}
     >
@@ -36,7 +37,7 @@ export default function LoginForm({ onSkift, onSuccess }) {
         <Input label="Adgangskode" type="password" name="password" id="password" isRequired />
       </div>
 
-      {error && <p className="text-sm text-red">{error}</p>}
+      {error && <p className="text-sm text-accent">{error}</p>}
 
       <div className="flex gap-2">
         <Button type="submit" disabled={pending ? true : false} label="Log ind" />
