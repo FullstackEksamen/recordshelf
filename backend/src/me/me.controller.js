@@ -70,6 +70,6 @@ export const deleteFollow = async (req, res) => {
   const followerId = req.user.id;
   const params = idParam.parse(req.params);
   const followedId = params.id;
-  await followsService.deleteFollow(followerId, followedId);
+  await meService.deleteFollow(followerId, followedId);
   res.status(204).send();
 };

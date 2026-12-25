@@ -44,6 +44,7 @@ export const deleteRelease = async (req, res) => {
 export const getReleaseTracks = async (req, res) => {
   const params = idParam.parse(req.params);
   const id = params.id;
-  const release = await releasesService.getReleaseTracks(id);
+  const userId = req.user?.id;
+  const release = await releasesService.getReleaseTracks(id, userId);
   res.status(200).json(release);
 };

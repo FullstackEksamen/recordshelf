@@ -13,7 +13,8 @@ export const getTracks = async (req, res) => {
 export const getTrackById = async (req, res) => {
   const params = idParam.parse(req.params);
   const id = params.id;
-  const track = await tracksService.getTrackById(id);
+  const userId = req.user?.id;
+  const track = await tracksService.getTrackById(id, userId);
   res.status(200).json(track);
 };
 

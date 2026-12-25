@@ -4,7 +4,7 @@ import * as usersRepository from "../users/users.repository.js";
 import HttpError from "../utils/HttpErrors.js";
 
 export const createPlay = async (userId, trackId, msPlayed) => {
-  await tracksService.getTrackById(trackId);
+  await tracksService.getTrackById(trackId, userId);
   const play = await playsRepository.createPlay(userId, trackId, msPlayed);
   return play;
 };

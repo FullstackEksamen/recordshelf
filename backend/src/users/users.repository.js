@@ -50,15 +50,15 @@ export const getUserById = async (id) => {
 //   return result.rows;
 // };
 
-export const getUserPlaylists = async (id, limit, offset) => {
+export const getUserPlaylists = async (id, limit, offset, userId) => {
   const result = await pool.query(
     `
     SELECT p.id, p.name, p.created_at FROM users u
     JOIN playlists p ON p.user_id = u.id 
-    WHERE u.id = $1 AND p.public = TRUE
+    WHERE u.id = $1 AND (p.public = TRUE OR u.id = $4)
     LIMIT $2 OFFSET $3;
     `,
-    [id, limit, offset],
+    [id, limit, offset, userId],
   );
   return result.rows;
 };
@@ -76,32 +76,33 @@ export const getUserReleases = async (id, limit, offset) => {
   return result.rows;
 };
 
-export const getUserTracks = async (id, limit, offset) => {
+export const getUserTracks = async (id, limit, offset, userId) => {
   const result = await pool.query(
     `
     SELECT u.display_name AS artist, t.id AS track_id, t.title, t.track_number, t.duration_sec, t.created_at, g.name AS genre FROM users u
     JOIN releases r ON r.user_id = u.id
     JOIN tracks t ON t.release_id = r.id
     JOIN genres g ON g.id = t.genre_id
-    WHERE u.id = $1 AND t.public = TRUE
+    WHERE u.id = $1 AND (t.public = TRUE OR u.id = $4 OR EXISTS (SELECT 1 FROM track_credits tc WHERE tc.track_id = t.id and user_id = $4))
     LIMIT $2 OFFSET $3;
     `,
-    [id, limit, offset],
+    [id, limit, offset, userId],
   );
   return result.rows;
 };
 
-export const getUserCreditedTracks = async (id, limit, offset) => {
+export const getUserCreditedTracks = async (id, limit, offset, userId) => {
   const result = await pool.query(
     `
 	  SELECT t.id AS track_id, t.title, t.track_number, t.duration_sec, t.created_at, g.name AS genre, ARRAY_AGG(tc.role ORDER BY tc.role) AS roles FROM track_credits tc
     JOIN tracks t ON t.id = tc.track_id 
     JOIN genres g on g.id = t.genre_id
-    WHERE tc.user_id = $1
+    JOIN releases r ON r.id = t.release_id
+    WHERE tc.user_id = $1 AND (t.public = TRUE OR r.user_id = $4 OR EXISTS (SELECT 1 FROM track_credits t_c WHERE t_c.track_id = t.id and user_id = $4))
 	  GROUP BY t.id, g.id
     LIMIT $2 OFFSET $3;
     `,
-    [id, limit, offset],
+    [id, limit, offset, userId],
   );
   return result.rows;
 };

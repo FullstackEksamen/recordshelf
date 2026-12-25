@@ -12,20 +12,20 @@ export const createPlaylist = async (userId, name, isPublic) => {
   return result.rows[0];
 };
 
-export const getPlaylistById = async (id) => {
+export const getPlaylistById = async (id, userId) => {
   const result = await pool.query(
     `
         SELECT p.id, p.name, p.created_at, p.user_id, u.display_name  
         FROM playlists p
         JOIN users u ON u.id = p.user_id
-        WHERE p.public = true AND p.id = $1
+        WHERE p.id = $1 AND (p.public = true OR u.id = $2)
     `,
-    [id],
+    [id, userId],
   );
   return result.rows[0];
 };
 
-export const getPlaylistTracks = async (playlistId) => {
+export const getPlaylistTracks = async (playlistId, userId) => {
   const result = await pool.query(
     `
         SELECT t.id, t.release_id, g.name AS genre, u.display_name AS artist, r.user_id AS artist_id, t.title, t.duration_sec, pt.position, pt.added_at
@@ -34,10 +34,10 @@ export const getPlaylistTracks = async (playlistId) => {
         JOIN genres g ON g.id = t.genre_id
         JOIN releases r ON r.id = t.release_id
         JOIN users u ON u.id = r.user_id
-        WHERE pt.playlist_id = $1 AND t.public = true
+        WHERE pt.playlist_id = $1 AND (t.public = true OR r.user_id = $2 OR EXISTS (SELECT 1 FROM track_credits tc WHERE tc.track_id = t.id and user_id = $2))
         ORDER BY pt.position ASC
     `,
-    [playlistId],
+    [playlistId, userId],
   );
   return result.rows;
 };

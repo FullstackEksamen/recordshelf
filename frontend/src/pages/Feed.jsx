@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { getUserFeed } from "../api/users.js";
+import { getMeFeed } from "../api/users.js";
 import Liste from "../components/Liste.jsx";
 import NummerRaekke from "../components/NummerRaekke.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 const BRUGER_ID = 1;
 
@@ -9,13 +10,14 @@ export default function Feed() {
   const [tracks, setTracks] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { user: bruger } = useAuth();
 
   useEffect(() => {
-    getUserFeed(BRUGER_ID)
+    getMeFeed()
       .then((data) => setTracks(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, []);
+  }, [bruger?.id]);
 
   return (
     <div>

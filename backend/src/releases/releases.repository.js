@@ -69,7 +69,7 @@ export const deleteRelease = async (id, userId) => {
   return result.rowCount > 0;
 };
 
-export const getReleaseTracks = async (id) => {
+export const getReleaseTracks = async (id, userId) => {
   const result = await pool.query(
     `
         SELECT t.id, t.release_id, t.title, t.track_number, t.duration_sec,
@@ -79,10 +79,10 @@ export const getReleaseTracks = async (id) => {
         JOIN tracks t ON t.release_id = r.id
         JOIN genres g ON g.id = t.genre_id
         JOIN users u ON u.id = r.user_id
-        WHERE r.id = $1 AND t.public = true
+        WHERE r.id = $1 AND (t.public = true OR u.id = $2 OR EXISTS (SELECT 1 FROM track_credits tc WHERE tc.track_id = t.id and user_id = $2))
         ORDER BY t.track_number
         `,
-    [id],
+    [id, userId],
   );
   return result.rows;
 };

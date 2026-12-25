@@ -35,7 +35,7 @@ export async function getMeLikes(id, { limit, offset, sort, search, order }) {
   const checkedOrder = order === "asc" ? "ASC" : "DESC";
   const result = await pool.query(
     `
-        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, l.created_at AS liked_at, r.id AS release_id, r.title AS release_title, g.name AS genre, p.id AS play_id FROM likes l
+        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, l.created_at AS liked_at, r.id AS release_id, r.title AS release_title, g.name AS genre FROM likes l
         JOIN tracks t ON t.id = l.track_id
         JOIN genres g ON g.id = t.genre_id
         JOIN releases r ON r.id = t.release_id

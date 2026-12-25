@@ -8,17 +8,17 @@ export const createPlaylist = async (data) => {
   return createdPlaylist;
 };
 
-export const getPlaylistById = async (id) => {
-  const playlist = await playlistsRepository.getPlaylistById(id);
+export const getPlaylistById = async (id, userId) => {
+  const playlist = await playlistsRepository.getPlaylistById(id, userId);
   if (!playlist) {
     throw new HttpError("Playlist not found", 404);
   }
   return playlist;
 };
 
-export const getPlaylistTracks = async (id) => {
-  await getPlaylistById(id);
-  const playlistTracks = await playlistsRepository.getPlaylistTracks(id);
+export const getPlaylistTracks = async (id, userId) => {
+  await getPlaylistById(id, userId);
+  const playlistTracks = await playlistsRepository.getPlaylistTracks(id, userId);
   return playlistTracks;
 };
 
@@ -42,7 +42,7 @@ export const deletePlaylist = async (id, userId) => {
 };
 
 export const addTrackToPlaylist = async (playlistId, trackId, userId) => {
-  await tracksService.getTrackById(trackId);
+  await tracksService.getTrackById(trackId, userId);
   const addedTrackToPlaylist = await playlistsRepository.addTrackToPlaylist(playlistId, trackId, userId);
   if (!addedTrackToPlaylist) throw new HttpError("Playlist not found", 404);
   return addedTrackToPlaylist;
