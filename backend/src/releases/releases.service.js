@@ -33,7 +33,7 @@ export const deleteRelease = async (id, userId) => {
   return { message: "Release deleted" };
 };
 
-export const getReleaseTracks = async (id) => {
+export const getReleaseTracks = async (id, userId) => {
   await getReleaseById(id);
-  return releasesRepository.getReleaseTracks(id);
+  return releasesRepository.getReleaseTracks(id, userId);
 };

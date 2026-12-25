@@ -33,7 +33,7 @@ export const getMePlaylists = async (userId) => {
 };
 
 export const createMeLike = async (trackId, userId) => {
-  await tracksService.getTrackById(trackId);
+  await tracksService.getTrackById(trackId, userId);
   const hasPlayed = await playsRepository.hasUserPlayedTrack(userId, trackId);
   if (!hasPlayed) {
     throw new HttpError("You cannot like a track, before you have played it", 403);
@@ -68,7 +68,7 @@ export const createFollow = async (followerId, followedId) => {
 };
 
 export const deleteFollow = async (followerId, followedId) => {
-  const deletedFollow = await followsRepository.deleteFollow(followerId, followedId);
+  const deletedFollow = await meRepository.deleteFollow(followerId, followedId);
   if (!deletedFollow) {
     throw new HttpError("You are not following this user", 404);
   }

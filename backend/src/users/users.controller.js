@@ -14,7 +14,8 @@ export const getUserById = async (req, res) => {
 
 export const getUserPlaylists = async (req, res) => {
   const query = getQueryParams.parse(req.query);
-  const response = await userServices.getUserPlaylists(req.params.id, query);
+  const userId = req.user?.id;
+  const response = await userServices.getUserPlaylists(req.params.id, query, userId);
   res.status(200).json(response);
 };
 
@@ -26,12 +27,14 @@ export const getUserReleases = async (req, res) => {
 
 export const getUserTracks = async (req, res) => {
   const query = getQueryParams.parse(req.query);
-  const response = await userServices.getUserTracks(req.params.id, query);
+  const userId = req.user?.id;
+  const response = await userServices.getUserTracks(req.params.id, query, userId);
   res.status(200).json(response);
 };
 
 export const getUserCreditedTracks = async (req, res) => {
   const query = getQueryParams.parse(req.query);
-  const response = await userServices.getUserCreditedTracks(req.params.id, query);
+  const userId = req.user?.id;
+  const response = await userServices.getUserCreditedTracks(req.params.id, query, userId);
   res.status(200).json(response);
 };

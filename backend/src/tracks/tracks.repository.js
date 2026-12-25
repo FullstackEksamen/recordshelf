@@ -28,16 +28,17 @@ WHERE t.public = true
   return result.rows;
 };
 
-export const getTrackById = async (id) => {
+export const getTrackById = async (id, userId) => {
   const result = await pool.query(
-    `SELECT t.id, t.title, t.release_id, r.user_id AS artist_id, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
+    `
+    SELECT t.id, t.title, t.release_id, r.user_id AS artist_id, t.duration_sec, g.name AS genre, u.display_name AS artist, r.title AS release_title, r.release_date, r.cover_url   
         FROM tracks t   
         JOIN genres g ON g.id = t.genre_id  
         JOIN releases r ON r.id = t.release_id
         JOIN users u ON u.id = r.user_id 
-        WHERE t.public = true AND t.id = $1
+        WHERE t.id = $1 AND (t.public = true OR u.id = $2 OR EXISTS (SELECT 1 FROM track_credits tc WHERE tc.track_id = t.id and user_id = $2))
     `,
-    [id],
+    [id, userId],
   );
   return result.rows[0];
 };

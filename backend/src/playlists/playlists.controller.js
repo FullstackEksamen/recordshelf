@@ -25,14 +25,16 @@ export const addTrackToPlaylist = async (req, res) => {
 export const getPlaylistById = async (req, res) => {
   const params = idParam.parse(req.params);
   const id = params.id;
-  const playlist = await playlistsService.getPlaylistById(id);
+  const userId = req.user?.id;
+  const playlist = await playlistsService.getPlaylistById(id, userId);
   res.status(200).json(playlist);
 };
 
 export const getPlaylistTracks = async (req, res) => {
   const params = idParam.parse(req.params);
   const id = params.id;
-  const playlistTracks = await playlistsService.getPlaylistTracks(id);
+  const userId = req.user?.id;
+  const playlistTracks = await playlistsService.getPlaylistTracks(id, userId);
   res.status(200).json(playlistTracks);
 };
 

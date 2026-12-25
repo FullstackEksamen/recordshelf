@@ -13,9 +13,9 @@ export const getUserById = async (id) => {
   return user;
 };
 
-export const getUserPlaylists = async (id, query) => {
+export const getUserPlaylists = async (id, query, userId) => {
   const offset = (query.page - 1) * query.limit;
-  const userPlaylists = await usersRepository.getUserPlaylists(id, query.limit, offset);
+  const userPlaylists = await usersRepository.getUserPlaylists(id, query.limit, offset, userId);
   if (!userPlaylists) throw new HttpError("User not found", 404);
   return userPlaylists;
 };
@@ -27,16 +27,16 @@ export const getUserReleases = async (id, query) => {
   return userReleases;
 };
 
-export const getUserTracks = async (id, query) => {
+export const getUserTracks = async (id, query, userId) => {
   const offset = (query.page - 1) * query.limit;
-  const userTracks = await usersRepository.getUserTracks(id, query.limit, offset);
+  const userTracks = await usersRepository.getUserTracks(id, query.limit, offset, userId);
   if (!userTracks) throw new HttpError("User not found", 404);
   return userTracks;
 };
 
-export const getUserCreditedTracks = async (id, query) => {
+export const getUserCreditedTracks = async (id, query, userId) => {
   const offset = (query.page - 1) * query.limit;
-  const userCreditedTracks = await usersRepository.getUserCreditedTracks(id, query.limit, offset);
+  const userCreditedTracks = await usersRepository.getUserCreditedTracks(id, query.limit, offset, userId);
   if (!userCreditedTracks) throw new HttpError("User not found", 404);
   return userCreditedTracks;
 };

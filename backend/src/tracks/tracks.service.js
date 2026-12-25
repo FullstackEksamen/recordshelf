@@ -7,8 +7,8 @@ export const getTracks = async (genre, search) => {
   return tracks;
 };
 
-export const getTrackById = async (id) => {
-  const track = await tracksRepository.getTrackById(id);
+export const getTrackById = async (id, userId) => {
+  const track = await tracksRepository.getTrackById(id, userId);
   if (!track) {
     throw new HttpError("Track not found", 404);
   }

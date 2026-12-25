@@ -20,7 +20,7 @@ export default function Likes() {
       .then((data) => setLikes(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, [bruger.id]);
+  }, [bruger?.id]);
 
   return (
     <div>

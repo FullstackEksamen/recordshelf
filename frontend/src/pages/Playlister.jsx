@@ -20,7 +20,7 @@ export default function Playlister() {
       .then((data) => setPlaylists(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, [[bruger?.id]]);
+  }, [bruger?.id]);
 
   return (
     <div>
