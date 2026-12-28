@@ -65,7 +65,7 @@ export default function AppLayout() {
         <div className="hidden md:flex md:flex-col md:gap-2">
           <Link to="/opret" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-white font-medium text-baggrund text-[15px]">
             <span>+</span>
-            Opret nummer
+            Opret udgivelse
           </Link>
 
           <p className="mt-4 pl-2 text-[10px] tracking-wider uppercase text-graa">profil</p>
