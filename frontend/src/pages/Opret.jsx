@@ -18,6 +18,9 @@ export default function Opret() {
 
   useEffect(() => {
     if (!user) return;
+    getUserReleases(user.id)
+      .then((data) => setReleases(data))
+      .catch((err) => setError(err));
   }, [user?.id]);
 
   function handleSubmit(e) {
@@ -29,14 +32,17 @@ export default function Opret() {
       genre_id: Number(genreId),
       release_id: Number(releaseId),
     })
-      .then((track) => navigate(`/release/${releaseId}`))
+      .then(() => navigate(`/release/${releaseId}`))
       .catch((err) => setError(err));
   }
 
   useEffect(() => {
-    getGenres().then((data) => setGenres(data));
-    getUserReleases(user.id).then((data) => setReleases(data));
+    getGenres()
+      .then((data) => setGenres(data))
+      .catch((err) => setError(err));
   }, []);
+
+  if (!user) return <p>Du skal være logget ind for at oprette et nummer.</p>;
 
   return (
     <form onSubmit={handleSubmit}>
