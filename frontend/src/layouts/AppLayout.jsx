@@ -4,7 +4,7 @@ import { useAuth } from "../hooks/useAuth.js";
 import Afspiller from "../components/Afspiller.jsx";
 import LoginForm from "../components/LoginForm.jsx";
 import RegisterForm from "../components/RegisterForm.jsx";
-import { ChevronDown } from "lucide-react";
+import { ChevronUp } from "lucide-react";
 
 const links = [
   { to: "/", label: "Udforsk" },
@@ -75,7 +75,7 @@ export default function AppLayout() {
               <button onClick={() => setAabenMenu((aaben) => !aaben)} aria-expanded={aabenMenu} aria-controls="profil-menu" className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-3xl bg-white/10 py-2 pl-2 pr-3.5 hover:bg-white/15">
                 <div className="size-8 shrink-0 rounded-full bg-accent" />
                 <span className="truncate font-medium text-[15px]">{bruger.display_name}</span>
-                <ChevronDown className={`ml-auto transition-transform duration-300 motion-reduce:transition-none ${aabenMenu ? "rotate-180" : ""}`} />
+                <ChevronUp className={`ml-auto transition-transform duration-300 motion-reduce:transition-none ${aabenMenu ? "rotate-180" : ""}`} />
               </button>
 
               <div id="profil-menu" inert={!aabenMenu} className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${aabenMenu ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
@@ -105,7 +105,7 @@ export default function AppLayout() {
           )}
         </div>
       </nav>
-      <main className="flex-1 pb-40 md:pb-24">
+      <main className="min-w-0 flex-1 pb-40 md:pb-24">
         <Outlet context={{ setAktueltNummer }} />
         {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} bruger={bruger} />}
       </main>
