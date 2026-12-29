@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { getRelease, getReleaseTracks } from "../api/releases.js";
 import NummerRaekke from "../components/NummerRaekke.jsx";
 import Liste from "../components/Liste.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function Release() {
   const { id } = useParams();
@@ -10,17 +11,21 @@ export default function Release() {
   const [error, setError] = useState(null);
   const [tracks, setTracks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { status } = useAuth();
 
   useEffect(() => {
     getRelease(id)
       .then((data) => setRelease(data))
       .catch((err) => setError(err));
+  }, [id]);
 
-    getReleaseTracks(id)
+  useEffect(() => {
+    if (status === "loading") return;
+    getReleaseTracks(id, status === "authenticated")
       .then((data) => setTracks(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, status]);
 
   return (
     <div>
@@ -29,7 +34,7 @@ export default function Release() {
         <div>
           <h1>{release.title}</h1>
           <p>Artist: {release.artist}</p>
-          <p>Release date: {new Date(release.release_date).toLocaleDateString("da-DK")}</p>
+          {release.release_date && <p>Release date: {new Date(release.release_date).toLocaleDateString("da-DK")}</p>}
           <p>Type: {release.type}</p>
         </div>
       )}
