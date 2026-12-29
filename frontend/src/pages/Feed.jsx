@@ -10,7 +10,7 @@ export default function Feed() {
   const [tracks, setTracks] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  const { user: bruger } = useAuth();
+  const { user: bruger, status } = useAuth();
 
   useEffect(() => {
     getMeFeed()
@@ -18,6 +18,13 @@ export default function Feed() {
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
   }, [bruger?.id]);
+
+  if (status === "guest")
+    return (
+      <div className="h-full flex">
+        <p className="m-auto">Log ind for at se din feed</p>
+      </div>
+    );
 
   return (
     <div>

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { getPlaylist, getPlaylistTracks } from "../api/playlists.js";
 import NummerRaekke from "../components/NummerRaekke.jsx";
 import Liste from "../components/Liste.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function Playliste() {
   const { id } = useParams();
@@ -10,8 +11,10 @@ export default function Playliste() {
   const [error, setError] = useState(null);
   const [tracks, setTracks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { status } = useAuth();
 
   useEffect(() => {
+    if (status === "loading") return;
     getPlaylist(id)
       .then((data) => setPlaylist(data))
       .catch((err) => setError(err));
@@ -20,7 +23,7 @@ export default function Playliste() {
       .then((data) => setTracks(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, status]);
 
   return (
     <div>
@@ -32,16 +35,15 @@ export default function Playliste() {
         </div>
       )}
 
-     
-        <div>
-          <h2 className="mb-2 mt-6">Numre</h2>
-          
-            <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne playliste">
-              {tracks.map((track, index) => (
-                <NummerRaekke track={track} index={index} key={track.id} />
-              ))}
-            </Liste>
-        </div>
+      <div>
+        <h2 className="mb-2 mt-6">Numre</h2>
+
+        <Liste loading={loading} antal={tracks.length} tomTekst="Ingen numre i denne playliste">
+          {tracks.map((track, index) => (
+            <NummerRaekke track={track} index={index} key={track.id} />
+          ))}
+        </Liste>
+      </div>
     </div>
   );
 }

@@ -20,7 +20,12 @@ export default function Historik() {
       .finally(() => setLoading(false));
   }, [bruger?.id]);
 
-  if (!bruger) return <p>Du skal være logget ind for at se historik.</p>;
+  if (!bruger)
+    return (
+      <div className="h-full flex">
+        <p className="m-auto">Log ind for at se historik.</p>
+      </div>
+    );
 
   return (
     <div>

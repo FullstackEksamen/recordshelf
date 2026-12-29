@@ -21,7 +21,7 @@ export default function Release() {
 
   useEffect(() => {
     if (status === "loading") return;
-    getReleaseTracks(id, status === "authenticated")
+    getReleaseTracks(id)
       .then((data) => setTracks(data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));

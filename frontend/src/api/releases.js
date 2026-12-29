@@ -1,4 +1,4 @@
-import { apiFetch } from "./fetch";
+import { apiFetch, optionalApiFetch } from "./fetch";
 
 const API_URL = "/api";
 
@@ -33,9 +33,8 @@ export async function createRelease(data) {
   return result;
 }
 
-export async function getReleaseTracks(id, loggetInd) {
-  const hent = loggetInd ? apiFetch : fetch;
-  const response = await hent(`${API_URL}/releases/${id}/tracks`);
+export async function getReleaseTracks(id) {
+  const response = await optionalApiFetch(`${API_URL}/releases/${id}/tracks`);
   const result = await response.json();
   if (!response.ok) {
     throw new Error(result.message);

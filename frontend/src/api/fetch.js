@@ -43,6 +43,10 @@ export async function apiFetch(url, options = {}, retried = false) {
   return res;
 }
 
+export async function optionalApiFetch(url, options = {}) {
+  return accessToken ? apiFetch(url, options) : fetch(url, options);
+}
+
 export async function getMeFromToken() {
   const response = await apiFetch(`${API_URL}/me`);
   const result = await response.json();
