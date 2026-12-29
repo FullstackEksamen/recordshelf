@@ -15,6 +15,7 @@ import Opret from "./pages/Opret.jsx";
 import Profil from "./pages/Profil.jsx";
 import Release from "./pages/Release.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Fejl from "./pages/Fejl.jsx";
 import { AuthProvider } from "./api/authProvider.jsx";
 
 const router = createBrowserRouter([
@@ -22,16 +23,21 @@ const router = createBrowserRouter([
     path: "/",
     element: <AppLayout />,
     children: [
-      { index: true, element: <Udforsk /> },
-      { path: "feed", element: <Feed /> },
-      { path: "likes", element: <Likes /> },
-      { path: "historik", element: <Historik /> },
-      { path: "playlister", element: <Playlister /> },
-      { path: "playlister/:id", element: <Playliste /> },
-      { path: "opret", element: <Opret /> },
-      { path: "profil/:id", element: <Profil /> },
-      { path: "release/:id", element: <Release /> },
-      { path: "*", element: <NotFound /> },
+      {
+        errorElement: <Fejl />,
+        children: [
+          { index: true, element: <Udforsk /> },
+          { path: "feed", element: <Feed /> },
+          { path: "likes", element: <Likes /> },
+          { path: "historik", element: <Historik /> },
+          { path: "playlister", element: <Playlister /> },
+          { path: "playliste/:id", element: <Playliste /> },
+          { path: "opret", element: <Opret /> },
+          { path: "profil/:id", element: <Profil /> },
+          { path: "release/:id", element: <Release /> },
+          { path: "*", element: <NotFound /> },
+        ],
+      },
     ],
   },
 ]);

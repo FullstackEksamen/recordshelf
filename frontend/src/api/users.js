@@ -1,4 +1,4 @@
-import { apiFetch } from "./fetch";
+import { apiFetch, optionalApiFetch } from "./fetch";
 
 const API_URL = "/api";
 
@@ -30,7 +30,7 @@ export async function getUserReleases(id) {
 }
 
 export async function getUserPlaylists(id) {
-  const response = await fetch(`${API_URL}/users/${id}/playlists`);
+  const response = await optionalApiFetch(`${API_URL}/users/${id}/playlists`);
   const result = await response.json();
   if (!response.ok) {
     throw new Error(result.message);

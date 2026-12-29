@@ -22,6 +22,13 @@ export default function Playlister() {
       .finally(() => setLoading(false));
   }, [bruger?.id]);
 
+  if (!bruger)
+    return (
+      <div className="h-full flex">
+        <p className="m-auto">Log ind for at oprette og se dine playlister</p>
+      </div>
+    );
+
   return (
     <div>
       <h1>Mine playlister</h1>

@@ -11,7 +11,7 @@ const links = [
   { to: "/feed", label: "Feed" },
   { to: "/likes", label: "Likes" },
   { to: "/historik", label: "Historik" },
-  { to: `/playlister`, label: "Playlister" },
+  { to: "/playlister", label: "Playlister" },
 ];
 
 export default function AppLayout() {
@@ -81,7 +81,7 @@ export default function AppLayout() {
               <div id="profil-menu" inert={!aabenMenu} className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${aabenMenu ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                 <div className="min-h-0 overflow-hidden">
                   <div className="mt-2 flex flex-col gap-1 rounded-3xl bg-white/10">
-                    <Link to="/profil" onClick={() => setAabenMenu(false)} className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-t-3xl pl-4 hover:bg-white/15">
+                    <Link to={`/profil/${bruger.id}`} onClick={() => setAabenMenu(false)} className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-t-3xl pl-4 hover:bg-white/15">
                       <span className="truncate font-medium text-[15px]">Vis profil</span>
                     </Link>
                     <button

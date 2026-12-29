@@ -10,7 +10,7 @@ export default function Likes() {
   const [likes, setLikes] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  const { user: bruger } = useAuth();
+  const { user: bruger, status } = useAuth();
 
   useEffect(() => {
     if (!bruger) return;
@@ -21,6 +21,13 @@ export default function Likes() {
       .catch((err) => setError(err))
       .finally(() => setLoading(false));
   }, [bruger?.id]);
+
+  if (status === "guest")
+    return (
+      <div className="h-full flex">
+        <p className="m-auto">Log ind for at se dine likes</p>
+      </div>
+    );
 
   return (
     <div>
