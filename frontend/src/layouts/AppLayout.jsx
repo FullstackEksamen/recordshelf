@@ -111,7 +111,7 @@ export default function AppLayout() {
       </main>
 
       <dialog id="auth" ref={authRef} onClick={klikUdenfor} className="m-auto w-[calc(100%-2rem)] max-w-140 rounded-[54px] border border-white/10 bg-baggrund p-0 text-white md:rounded-[70px]">
-        <div className="p-8 md:p-12">{authVisning === "login" ? <LoginForm onSkift={() => setAuthVisning("register")} onSuccess={() => authRef.current.close()} /> : <RegisterForm onSkift={() => setAuthVisning("login")} />}</div>
+        <div className="p-8 md:p-12">{authVisning === "login" ? <LoginForm onSkift={() => setAuthVisning("register")} onSuccess={() => authRef.current.close()} /> : <RegisterForm onSkift={() => setAuthVisning("login")} onSuccess={() => authRef.current.close()} />}</div>
       </dialog>
     </div>
   );
