@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { login, logout } from "./auth.js";
+import { login, logout, register } from "./auth.js";
 import { getMeFromToken, setAccessToken, refresh } from "./fetch.js";
 import authContext from "./authContext.js";
 
@@ -56,6 +56,20 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const value = { user, isAuthenticated: user !== null, status, error, signIn, signOut };
+  const signUp = useCallback(async (username, password, display_name) => {
+    signedInRef.current = true;
+    try {
+      const { user } = await register(username, password, display_name);
+      setUser(user);
+      setStatus("authenticated");
+    } catch (err) {
+      signedInRef.current = false;
+      setStatus((s) => (s === "loading" ? "guest" : s));
+      setAccessToken(null);
+      throw err;
+    }
+  }, []);
+
+  const value = { user, isAuthenticated: user !== null, status, error, signIn, signOut, signUp };
   return <authContext.Provider value={value}>{children}</authContext.Provider>;
 }

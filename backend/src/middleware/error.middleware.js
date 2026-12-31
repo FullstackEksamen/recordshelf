@@ -12,6 +12,7 @@ export default (err, req, res, next) => {
   if (err.code === "23505") {
     statusCode = 409; // Conflict
     message = "Resource already exists";
+    if (err.constraint === "users_username_key") message = "An account with that username already exists";
   }
 
   if (err.name === "ZodError") {

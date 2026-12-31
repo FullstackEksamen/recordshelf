@@ -29,6 +29,21 @@ export async function logout() {
   }
 }
 
+export async function register(username, password, display_name) {
+  const response = await fetch(`${API_URL}/auth/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password, display_name }),
+  });
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+  setAccessToken(result.accessToken);
+  return { user: result.user };
+}
+
 // For an auth middleware to work i need these things to happen
 // 0. The client logs in using a form which calls the login function which send a post request containing the username and password and if theyre correct
 // the backend sends back a refreshToken which gets stored in htmlCookie only and an accessToken which the client can read.
