@@ -1,18 +1,11 @@
-import { useState, useEffect } from "react";
-import { createPlay, likeTrack } from "../api/tracks.js";
+import { useState } from "react";
+import { likeTrack } from "../api/tracks.js";
 import { formatTid } from "../utils/formatTid.js";
 
-export default function Afspiller({ track, bruger }) {
-  const [spillet, setSpillet] = useState(false);
+export default function Afspiller({ track, bruger, spillet, afspilFejl }) {
   const [liked, setLiked] = useState(false);
   const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (!bruger) return;
-    createPlay(track.id, track.duration_sec * 1000)
-      .then(() => setSpillet(true))
-      .catch((err) => setError(err));
-  }, [track.id, bruger?.id]);
+  const fejl = error ?? afspilFejl;
 
   function handleLike() {
     likeTrack(track.id)
@@ -25,7 +18,7 @@ export default function Afspiller({ track, bruger }) {
       <div className="size-14 shrink-0 rounded-full bg-accent"></div>
 
       <div className="w-36 shrink-0 min-w-0">
-        <p className="text-[15px] font-medium truncate">{track.title}</p>
+        <p className="text-[15px] font-medium truncate">{track.track_title ?? track.title}</p>
         <p className="text-[13px] text-graa truncate">{track.artist}</p>
       </div>
 
@@ -37,10 +30,10 @@ export default function Afspiller({ track, bruger }) {
         <span>{formatTid(track.duration_sec)}</span>
       </div>
 
-      {error && (
+      {fejl && (
         <p className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-full bg-white/10 border border-accent/50 px-4 py-2 text-sm">
           <span className="text-accent mr-2">⚠</span>
-          {error.message}
+          {fejl.message}
         </p>
       )}
       <button className="size-9 grid place-items-center rounded-full hover:bg-white/10" type="button" onClick={handleLike} disabled={!bruger || !spillet || liked}>
