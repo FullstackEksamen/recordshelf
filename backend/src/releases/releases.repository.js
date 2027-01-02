@@ -72,7 +72,7 @@ export const deleteRelease = async (id, userId) => {
 export const getReleaseTracks = async (id, userId) => {
   const result = await pool.query(
     `
-        SELECT t.id, t.release_id, t.title, t.track_number, t.duration_sec,
+        SELECT t.id, t.release_id, t.title, r.cover_url, r.title AS release_title, t.track_number, t.duration_sec,
           g.name AS genre,
           u.display_name AS artist, r.user_id AS artist_id
         FROM releases r
