@@ -31,7 +31,7 @@ const router = createBrowserRouter([
           { path: "likes", element: <Likes /> },
           { path: "historik", element: <Historik /> },
           { path: "playlister", element: <Playlister /> },
-          { path: "playliste/:id", element: <Playliste /> },
+          { path: "playlister/:id", element: <Playliste /> },
           { path: "opret", element: <Opret /> },
           { path: "profil/:id", element: <Profil /> },
           { path: "release/:id", element: <Release /> },
