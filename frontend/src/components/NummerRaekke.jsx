@@ -1,8 +1,14 @@
 import { Link, useOutletContext } from "react-router";
 import { formatTid } from "../utils/formatTid.js";
 import { Play } from "lucide-react";
+import { useId } from "react";
+import { Ellipsis } from "lucide-react";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function NummerRaekke({ track, index }) {
+  const menuId = useId();
+  const anker = `--${menuId}`;
+  const { user: bruger } = useAuth();
   const { afspilNummer } = useOutletContext();
   return (
     <li className="group flex cursor-pointer items-center gap-4 rounded-2xl p-2 pr-4 transition-colors duration-300 ease-out hover:bg-white/5" onClick={() => afspilNummer(track)}>
@@ -23,7 +29,30 @@ export default function NummerRaekke({ track, index }) {
         {track.release_title}
       </Link>
       <span className="hidden w-28 font-mono text-xs uppercase tracking-wider text-graa md:block">{track.genre}</span>
-      <span className="w-12 text-right font-mono text-xs text-graa">{formatTid(track.duration_sec)}</span>
+      <div className="flex items-center gap-2">
+        <span className="w-12 text-right font-mono text-xs text-graa">{formatTid(track.duration_sec)}</span>
+        <div onClick={(e) => e.stopPropagation()}>
+          <button popoverTarget={menuId} style={{ anchorName: anker }} aria-expanded="Flere muligheder" className="flex items-center cursor-pointer md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 group-has-[:popover-open]:opacity-100">
+            <Ellipsis size={18} />
+          </button>
+
+          <div id={menuId} popover="auto" style={{ positionAnchor: anker, positionArea: "bottom span-right", positionTryFallbacks: "flip-block", inset: "auto" }} className="w-56 rounded-2xl border border-white/10 bg-neutral-900 p-1 text-white shadow-xl p-1">
+            <button popoverTarget={menuId} popoverTargetAction="hide" onClick={() => console.log("Tilføjet")} className="hover:bg-white/10 min-h-0 overflow-hidden p-2 rounded-xl w-full text-start">
+              Tilføj til playliste
+            </button>
+            {track.artist_id === bruger?.id ? (
+              <>
+                <div className="w-full p-[0.5px] bg-white/10 mt-1"></div>
+                <button popoverTarget={menuId} popoverTargetAction="hide" onClick={() => console.log("Fjernet")} className="text-accent hover:bg-white/10 min-h-0 overflow-hidden p-2 rounded-xl w-full text-start mt-1">
+                  Slet track
+                </button>
+              </>
+            ) : (
+              <></>
+            )}
+          </div>
+        </div>
+      </div>
     </li>
   );
 }

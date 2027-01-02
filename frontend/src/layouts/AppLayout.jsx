@@ -23,6 +23,7 @@ export default function AppLayout() {
   const [afspilFejl, setAfspilFejl] = useState(false);
   const authRef = useRef(null);
   const { user: bruger, signOut } = useAuth();
+  console.log("bruger", bruger);
 
   function aabnLogin() {
     authRef.current.showModal();
