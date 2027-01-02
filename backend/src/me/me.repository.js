@@ -35,7 +35,7 @@ export async function getMeLikes(id, { limit, offset, sort, search, order }) {
   const checkedOrder = order === "asc" ? "ASC" : "DESC";
   const result = await pool.query(
     `
-        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, l.created_at AS liked_at, r.id AS release_id, r.title AS release_title, g.name AS genre FROM likes l
+        SELECT artists.id AS artist_id, r.cover_url, artists.display_name AS artist, t.id, t.title AS track_title, t.duration_sec, t.created_at AS track_created_at, l.created_at AS liked_at, r.id AS release_id, r.title AS release_title, g.name AS genre FROM likes l
         JOIN tracks t ON t.id = l.track_id
         JOIN genres g ON g.id = t.genre_id
         JOIN releases r ON r.id = t.release_id
@@ -54,7 +54,7 @@ export async function getMePlays(id, { limit, offset, sort, search, order }) {
   const checkedOrder = order === "asc" ? "ASC" : "DESC";
   const result = await pool.query(
     `
-        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title, t.duration_sec, t.created_at AS track_created_at, p.played_at AS played_at, r.id AS release_id, r.title AS release_title, g.name AS genre, p.id AS play_id FROM plays p
+        SELECT artists.id AS artist_id, artists.display_name AS artist, t.id, t.title, t.duration_sec, t.created_at AS track_created_at, p.played_at AS played_at, r.id AS release_id, r.cover_url, r.title AS release_title, g.name AS genre, p.id AS play_id FROM plays p
         JOIN tracks t ON t.id = p.track_id
         JOIN genres g ON g.id = t.genre_id
         JOIN releases r ON r.id = t.release_id
@@ -92,7 +92,7 @@ export const deleteMeLike = async (trackId, userId) => {
 export const getMeFeed = async (userId) => {
   const result = await pool.query(
     `
-      SELECT t.id, t.title, u.display_name AS artist, r.user_id AS artist_id,
+      SELECT t.id, t.title, u.display_name AS artist,r.cover_url, r.title AS release_title, r.user_id AS artist_id,
       t.duration_sec, t.release_id, g.name AS genre, t.created_at
       FROM follows f
       JOIN releases r ON r.user_id = f.followed_id
