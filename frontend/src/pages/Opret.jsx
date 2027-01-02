@@ -9,6 +9,8 @@ import Input from "../components/Input.jsx";
 import Select from "../components/Select.jsx";
 import Button from "../components/Button.jsx";
 
+const covers = ["/covers/cover-01.svg", "/covers/cover-02.svg", "/covers/cover-03.svg", "/covers/cover-04.svg", "/covers/cover-05.svg", "/covers/cover-06.svg", "/covers/cover-07.svg", "/covers/cover-08.svg", "/covers/cover-09.svg", "/covers/cover-10.svg", "/covers/cover-11.svg", "/covers/cover-12.svg", "/covers/cover-13.svg", "/covers/cover-14.svg", "/covers/cover-15.svg"];
+
 export default function Opret() {
   const tomtNummer = { title: "", duration: "", genreId: "" };
   const [tracks, setTracks] = useState([tomtNummer]);
@@ -19,6 +21,7 @@ export default function Opret() {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [coverUrl, setCoverUrl] = useState(covers[0]);
 
   function opdaterNummer(index, key, value) {
     setTracks(tracks.map((track, i) => (i === index ? { ...track, [key]: value } : track)));
@@ -39,6 +42,7 @@ export default function Opret() {
       const release = await createRelease({
         title: releaseTitle,
         type: releaseType,
+        cover_url: coverUrl,
       });
       for (let i = 0; i < tracks.length; i++) {
         await createTrack({
@@ -87,6 +91,25 @@ export default function Opret() {
         <div className="flex w-fit gap-0.5 rounded-full bg-baggrund-lys-1 p-1.5">
           <Pill label="Offentlig" active={isPublic} onClick={() => setIsPublic(true)} />
           <Pill label="Privat" active={!isPublic} onClick={() => setIsPublic(false)} />
+        </div>
+      </div>
+
+      {/* Cover vælger */}
+      <div className="flex flex-col gap-3">
+        <h2>Cover</h2>
+        <div className="flex flex-wrap gap-2 lg:grid-cols-8">
+          {covers.map((cover) => (
+            <button
+              key={cover}
+              type="button"
+              onClick={() => {
+                setCoverUrl(cover);
+              }}
+              className={`size-14 cursor-pointer overflow-hidden rounded-xl border-2 md:size-16 ${coverUrl === cover ? "border-white" : "border-transparent"}`}
+            >
+              <img src={cover} alt="" className="size-full object-cover" />
+            </button>
+          ))}
         </div>
       </div>
 
