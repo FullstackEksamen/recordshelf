@@ -1,6 +1,7 @@
 import { NavLink, Outlet, Link } from "react-router";
 import { useState, useRef } from "react";
 import { useAuth } from "../hooks/useAuth.js";
+import { createPlay } from "../api/tracks.js";
 import Afspiller from "../components/Afspiller.jsx";
 import LoginForm from "../components/LoginForm.jsx";
 import RegisterForm from "../components/RegisterForm.jsx";
@@ -18,12 +19,30 @@ export default function AppLayout() {
   const [aktueltNummer, setAktueltNummer] = useState(null);
   const [authVisning, setAuthVisning] = useState("login");
   const [aabenMenu, setAabenMenu] = useState(false);
+  const [spillet, setSpillet] = useState(false);
+  const [afspilFejl, setAfspilFejl] = useState(false);
   const authRef = useRef(null);
   const { user: bruger, signOut } = useAuth();
   console.log("bruger", bruger);
 
   function aabnLogin() {
     authRef.current.showModal();
+  }
+
+  function afspilNummer(track) {
+    setAktueltNummer(track);
+    setSpillet(false);
+    setAfspilFejl(false);
+
+    if (!bruger) return;
+
+    createPlay(track.id, track.duration_sec * 1000)
+      .then(() => {
+        setSpillet(true);
+      })
+      .catch((err) => {
+        setAfspilFejl(err);
+      });
   }
 
   function klikUdenfor(event) {
@@ -107,8 +126,8 @@ export default function AppLayout() {
         </div>
       </nav>
       <main className="min-w-0 flex-1 pb-40 md:pb-24">
-        <Outlet context={{ setAktueltNummer }} />
-        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} bruger={bruger} />}
+        <Outlet context={{ afspilNummer }} />
+        {aktueltNummer && <Afspiller key={aktueltNummer.id} track={aktueltNummer} bruger={bruger} spillet={spillet} afspilFejl={afspilFejl} />}
       </main>
 
       <dialog id="auth" ref={authRef} onClick={klikUdenfor} className="m-auto w-[calc(100%-2rem)] max-w-140 rounded-[54px] border border-white/10 bg-baggrund p-0 text-white md:rounded-[70px]">
