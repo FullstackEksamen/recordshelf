@@ -20,6 +20,7 @@ export default function AppLayout() {
   const [aabenMenu, setAabenMenu] = useState(false);
   const authRef = useRef(null);
   const { user: bruger, signOut } = useAuth();
+  console.log("bruger", bruger);
 
   function aabnLogin() {
     authRef.current.showModal();
