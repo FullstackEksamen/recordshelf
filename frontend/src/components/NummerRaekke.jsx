@@ -35,7 +35,7 @@ export default function NummerRaekke({ track, index }) {
       <div className="flex items-center gap-2">
         <span className="w-12 text-right font-mono text-xs text-graa">{formatTid(track.duration_sec)}</span>
         <div onClick={(e) => e.stopPropagation()}>
-          <button popoverTarget={menuId} style={{ anchorName: anker }} aria-expanded="Flere muligheder" className="flex items-center cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-has-[:popover-open]:opacity-100">
+          <button popoverTarget={menuId} style={{ anchorName: anker }} aria-expanded="Flere muligheder" className="flex items-center cursor-pointer md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 group-has-[:popover-open]:opacity-100">
             <Ellipsis size={18} />
           </button>
 
